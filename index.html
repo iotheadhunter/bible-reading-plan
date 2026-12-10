@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revival & Reformation | One-Year Canonical Bible Reading Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              850: '#162436',
+              900: '#0F1B2B',
+              950: '#09111C',
+            },
+            parchment: {
+              50: '#FCFBF8',
+              100: '#F7F4EC',
+              200: '#ECE6D6',
+              300: '#DDD2B8',
+            },
+            gold: {
+              400: '#D6B15C',
+              500: '#C29B3E',
+              600: '#A37E29',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-parchment-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-gold-400/30">
+
+  <!-- Toast / Notification Container (No alert() used anywhere) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Devotional Header -->
+  <header class="bg-navy-900 text-parchment-50 border-b border-gold-500/30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-xs font-semibold tracking-wider uppercase">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            Revival &amp; Reformation
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            One-Year Canonical Bible Reading Plan
+          </h1>
+          <p class="text-parchment-200/80 text-sm sm:text-base max-w-2xl">
+            Journey chronologically from Genesis to Revelation across 52 weeks. Track daily readings, build streaks, and record devotional reflections.
+          </p>
+        </div>
+
+        <!-- Plan Start Date & Version Selector + Data Controls -->
+        <div class="flex flex-wrap items-center gap-3 bg-navy-850/90 p-3.5 rounded-2xl border border-slate-700/70">
+          <div class="flex flex-col">
+            <label for="start-date-input" class="text-[11px] uppercase tracking-wider text-parchment-200/70 font-medium mb-1">
+              Plan Start Date
+            </label>
+            <input
+              type="date"
+              id="start-date-input"
+              class="bg-navy-900 text-parchment-50 text-xs sm:text-sm rounded-xl px-3 py-2 border border-slate-600 focus:outline-none focus:border-gold-400 transition"
+            />
+          </div>
+
+          <div class="flex flex-col">
+            <label for="version-select" class="text-[11px] uppercase tracking-wider text-parchment-200/70 font-medium mb-1">
+              Bible Version
+            </label>
+            <select
+              id="version-select"
+              class="bg-navy-900 text-parchment-50 text-xs sm:text-sm rounded-xl px-3 py-2 border border-slate-600 focus:outline-none focus:border-gold-400 transition"
+            >
+              <option value="ESV">ESV</option>
+              <option value="NIV">NIV</option>
+              <option value="NKJV">NKJV</option>
+              <option value="KJV">KJV</option>
+              <option value="NLT">NLT</option>
+              <option value="NASB">NASB</option>
+            </select>
+          </div>
+
+          <div class="flex items-end gap-2 self-end">
+            <button
+              id="btn-settings-modal"
+              type="button"
+              title="Backup, Restore, or Reset Progress"
+              class="p-2.5 rounded-xl bg-navy-900 hover:bg-slate-800 text-parchment-200 border border-slate-600 transition flex items-center gap-1.5 text-xs font-medium"
+            >
+              <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Data</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Progress Dashboard & Today's Spotlight -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Overall Progress Card -->
+      <div class="lg:col-span-7 bg-parchment-50 rounded-2xl p-5 sm:p-6 border border-parchment-300 shadow-sm flex flex-col justify-between gap-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-navy-900">Your Canonical Journey</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Genesis 1 to Revelation 22 &bull; 364 Daily Readings
+            </p>
+          </div>
+          <div class="text-right">
+            <span id="progress-percent" class="text-2xl sm:text-3xl font-bold text-navy-900">0%</span>
+            <p id="days-completed-text" class="text-xs font-medium text-slate-500">0 / 364 Days Completed</p>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-parchment-200 rounded-full h-3.5 overflow-hidden p-0.5 border border-parchment-300/80">
+          <div
+            id="progress-bar-fill"
+            class="bg-gradient-to-r from-navy-900 via-navy-850 to-gold-500 h-full rounded-full transition-all duration-500"
+            style="width: 0%"
+          ></div>
+        </div>
+
+        <!-- Stat Badges -->
+        <div class="grid grid-cols-3 gap-3 pt-1">
+          <div class="bg-parchment-100 rounded-xl p-3 border border-parchment-200">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Completed Weeks</div>
+            <div id="weeks-completed-text" class="text-lg sm:text-xl font-bold text-navy-900 mt-0.5">0 / 52</div>
+          </div>
+          <div class="bg-parchment-100 rounded-xl p-3 border border-parchment-200">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Current Streak</div>
+            <div id="streak-text" class="text-lg sm:text-xl font-bold text-gold-600 mt-0.5">0 Days</div>
+          </div>
+          <div class="bg-parchment-100 rounded-xl p-3 border border-parchment-200">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Journal Notes</div>
+            <div id="notes-count-text" class="text-lg sm:text-xl font-bold text-navy-900 mt-0.5">0 Saved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Reading Spotlight Card -->
+      <div class="lg:col-span-5 bg-navy-900 text-parchment-50 rounded-2xl p-5 sm:p-6 border border-gold-500/40 shadow-md flex flex-col justify-between gap-4 relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-gold-500/10 pointer-events-none"></div>
+
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-gold-400 text-xs font-semibold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+              Today's Reading Spotlight
+            </div>
+            <h3 id="today-location-label" class="text-xs sm:text-sm text-parchment-200/80 mt-1">
+              Week 1 &bull; Day 1
+            </h3>
+            <div id="today-passage-title" class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">
+              Gen 1-3
+            </div>
+          </div>
+          <span id="today-testament-badge" class="px-2.5 py-1 rounded-lg bg-navy-850 border border-slate-700 text-xs font-medium text-parchment-200">
+            Old Testament
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-2">
+          <button
+            id="btn-toggle-today"
+            type="button"
+            class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm transition shadow-sm flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="btn-toggle-today-label">Mark Today Complete</span>
+          </button>
+
+          <a
+            id="btn-read-today"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-2.5 px-3.5 rounded-xl bg-navy-850 hover:bg-slate-800 text-parchment-50 border border-slate-600 text-sm font-medium transition flex items-center gap-1.5"
+            title="Read passage on BibleGateway"
+          >
+            <span>Read</span>
+            <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+
+          <button
+            id="btn-jump-current-week"
+            type="button"
+            class="py-2.5 px-3.5 rounded-xl bg-navy-850 hover:bg-slate-800 text-parchment-200 border border-slate-600 text-sm font-medium transition"
+            title="Scroll or switch to Today's Week"
+          >
+            Jump to Week
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Controls Bar: View Switcher, Search, Filter Pills -->
+    <section class="bg-parchment-50 rounded-2xl p-4 sm:p-5 border border-parchment-300 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- View Mode Toggle -->
+        <div class="inline-flex p-1 rounded-xl bg-parchment-200/80 border border-parchment-300 self-start">
+          <button
+            id="view-grid-btn"
+            type="button"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            Weekly Grid View
+          </button>
+          <button
+            id="view-focused-btn"
+            type="button"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:text-navy-900 flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+            </svg>
+            Focused Week View
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search book, chapter, or week (e.g., Psalms, John, Week 12)..."
+            class="w-full pl-10 pr-9 py-2 rounded-xl bg-white border border-parchment-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 transition"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1"
+            title="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Pills (Shown in Grid View) -->
+      <div id="filter-pills-bar" class="flex flex-wrap items-center gap-2 pt-1 border-t border-parchment-200">
+        <span class="text-xs font-semibold text-slate-500 mr-1">Filter:</span>
+        <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-white transition">
+          All Weeks (52)
+        </button>
+        <button data-filter="in-progress" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment-200/80 text-slate-700 hover:bg-parchment-300/70 transition">
+          In Progress
+        </button>
+        <button data-filter="completed" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment-200/80 text-slate-700 hover:bg-parchment-300/70 transition">
+          Completed
+        </button>
+        <button data-filter="not-started" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment-200/80 text-slate-700 hover:bg-parchment-300/70 transition">
+          Not Started
+        </button>
+        <button data-filter="ot" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment-200/80 text-slate-700 hover:bg-parchment-300/70 transition">
+          Old Testament (Wks 1–40)
+        </button>
+        <button data-filter="nt" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment-200/80 text-slate-700 hover:bg-parchment-300/70 transition">
+          New Testament (Wks 40–52)
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Weekly Grid View -->
+    <section id="grid-view-container" class="space-y-4">
+      <div id="weeks-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+      <div id="empty-search-state" class="hidden bg-parchment-50 rounded-2xl p-10 text-center border border-parchment-300">
+        <p class="font-serif text-2xl font-bold text-navy-900">No matching readings found</p>
+        <p class="text-sm text-slate-600 mt-1">Try searching for a different Bible book (e.g. "Genesis", "Psalms", "Romans") or reset filters.</p>
+        <button id="reset-filters-btn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-850 transition">
+          Reset Search &amp; Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Focused Week View -->
+    <section id="focused-view-container" class="hidden space-y-5">
+      <!-- Week Selector Navigation Header -->
+      <div class="bg-parchment-50 rounded-2xl p-4 sm:p-5 border border-parchment-300 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button
+            id="prev-week-btn"
+            type="button"
+            class="p-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 text-navy-900 transition disabled:opacity-40"
+            title="Previous Week"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <select
+                id="focused-week-select"
+                class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 bg-transparent focus:outline-none cursor-pointer"
+              >
+                <!-- Populated dynamically -->
+              </select>
+              <span id="focused-week-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gold-500/20 text-gold-600">
+                0/7 Done
+              </span>
+            </div>
+            <p id="focused-week-range" class="text-xs sm:text-sm text-slate-600">
+              Gen 1-3 — Gen 22-24
+            </p>
+          </div>
+
+          <button
+            id="next-week-btn"
+            type="button"
+            class="p-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 text-navy-900 transition disabled:opacity-40"
+            title="Next Week"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="focused-mark-week-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-850 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="focused-mark-week-label">Complete Entire Week</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 7 Detailed Day Cards with Inline Devotional Reflection Area -->
+      <div id="focused-days-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-parchment-200/60 border-t border-parchment-300 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+      <p>
+        Based on the <strong class="text-navy-900">Revival &amp; Reformation One-Year Canonical Bible Reading Plan</strong>. Absence of chapter indications implies reading the entire book.
+      </p>
+      <p class="text-slate-500">All progress &amp; journal notes are saved locally in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Daily Journal / Reflection Modal -->
+  <div id="note-modal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-parchment-50 rounded-2xl max-w-lg w-full border border-parchment-300 shadow-2xl overflow-hidden animate-fadeIn">
+      <div class="bg-navy-900 text-parchment-50 px-6 py-4 flex items-center justify-between">
+        <div>
+          <span id="note-modal-subtitle" class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Week 1 &bull; Day 1</span>
+          <h3 id="note-modal-title" class="font-serif text-2xl font-bold text-white">Gen 1-3</h3>
+        </div>
+        <button id="close-note-modal" type="button" class="text-parchment-200 hover:text-white p-1.5 rounded-lg hover:bg-navy-850 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label for="note-textarea" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+            Devotional Reflection &amp; Highlights
+          </label>
+          <textarea
+            id="note-textarea"
+            rows="6"
+            placeholder="Write key verses, prayers, or insights from today's Scripture reading..."
+            class="w-full rounded-xl bg-white border border-parchment-300 p-3.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 transition"
+          ></textarea>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <button
+            id="delete-note-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition"
+          >
+            Clear Note
+          </button>
+          <div class="flex items-center gap-2">
+            <button
+              id="cancel-note-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slate-700 text-xs sm:text-sm font-semibold transition"
+            >
+              Cancel
+            </button>
+            <button
+              id="save-note-btn"
+              type="button"
+              class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-850 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+            >
+              Save Reflection
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Data Management (Export / Import / Reset) -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-parchment-50 rounded-2xl max-w-md w-full border border-parchment-300 shadow-2xl overflow-hidden">
+      <div class="bg-navy-900 text-parchment-50 px-6 py-4 flex items-center justify-between">
+        <h3 class="font-serif text-2xl font-bold text-white">Progress &amp; Backup</h3>
+        <button id="close-settings-modal" type="button" class="text-parchment-200 hover:text-white p-1.5 rounded-lg hover:bg-navy-850 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900">Export Backup (JSON)</h4>
+          <p class="text-xs text-slate-600">Download your completed days, start date, and journal reflections as a JSON file.</p>
+          <button
+            id="export-json-btn"
+            type="button"
+            class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-850 text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download Progress Backup
+          </button>
+        </div>
+
+        <div class="border-t border-parchment-200 pt-4 space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900">Restore from Backup</h4>
+          <p class="text-xs text-slate-600">Import a previously exported JSON backup file.</p>
+          <label class="w-full py-2.5 px-4 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-navy-900 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Select JSON File to Import</span>
+            <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+
+        <div class="border-t border-parchment-200 pt-4 space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-rose-700">Reset Progress</h4>
+          <p class="text-xs text-slate-600">Clear all checked readings and saved journal notes.</p>
+          <div id="reset-confirm-wrapper">
+            <button
+              id="reset-progress-btn"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition"
+            >
+              Reset All Data
+            </button>
+          </div>
+          <div id="reset-confirm-actions" class="hidden flex items-center gap-2">
+            <button
+              id="confirm-reset-yes"
+              type="button"
+              class="flex-1 py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition"
+            >
+              Yes, Erase Everything
+            </button>
+            <button
+              id="confirm-reset-no"
+              type="button"
+              class="flex-1 py-2 px-3 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-slate-700 text-xs font-semibold transition"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Complete 52-Week (364-Day) Revival & Reformation One-Year Canonical Bible Reading Plan
+     * Chronologically mapped from Genesis 1-3 through Revelation 17-22.
+     */
+    const READING_PLAN = [
+      { week: 1, days: ["Gen 1-3", "Gen 4-7", "Gen 8-11", "Gen 12-15", "Gen 16-18", "Gen 19-21", "Gen 22-24"] },
+      { week: 2, days: ["Gen 25-26", "Gen 27-29", "Gen 30-31", "Gen 32-34", "Gen 35-37", "Gen 38-40", "Gen 41-42"] },
+      { week: 3, days: ["Gen 43-45", "Gen 46-47", "Gen 48-50", "Exod 1-3", "Exod 4-6", "Exod 7-9", "Exod 10-12"] },
+      { week: 4, days: ["Exod 13-15", "Exod 16-18", "Exod 19-21", "Exod 22-24", "Exod 25-27", "Exod 28-29", "Exod 30-32"] },
+      { week: 5, days: ["Exod 33-35", "Exod 36-38", "Exod 39-40", "Lev 1-4", "Lev 5-7", "Lev 8-10", "Lev 11-13"] },
+      { week: 6, days: ["Lev 14-15", "Lev 16-18", "Lev 19-21", "Lev 22-23", "Lev 24-25", "Lev 26-27", "Num 1-2"] },
+      { week: 7, days: ["Num 3-4", "Num 5-6", "Num 7", "Num 8-10", "Num 11-13", "Num 14-15", "Num 16-17"] },
+      { week: 8, days: ["Num 18-20", "Num 21-22", "Num 23-25", "Num 26-27", "Num 28-30", "Num 31-32", "Num 33-34"] },
+      { week: 9, days: ["Num 35-36", "Deut 1-2", "Deut 3-4", "Deut 5-7", "Deut 8-10", "Deut 11-13", "Deut 14-16"] },
+      { week: 10, days: ["Deut 17-20", "Deut 21-23", "Deut 24-27", "Deut 28-29", "Deut 30-31", "Deut 32-34", "Josh 1-4"] },
+      { week: 11, days: ["Josh 5-8", "Josh 9-11", "Josh 12-15", "Josh 16-18", "Josh 19-21", "Josh 22-24", "Judg 1-2"] },
+      { week: 12, days: ["Judg 3-5", "Judg 6-7", "Judg 8-9", "Judg 10-12", "Judg 13-15", "Judg 16-18", "Judg 19-21"] },
+      { week: 13, days: ["Ruth", "1 Sam 1-3", "1 Sam 4-8", "1 Sam 9-12", "1 Sam 13-14", "1 Sam 15-17", "1 Sam 18-20"] },
+      { week: 14, days: ["1 Sam 21-24", "1 Sam 25-27", "1 Sam 28-31", "2 Sam 1-3", "2 Sam 4-7", "2 Sam 8-12", "2 Sam 13-15"] },
+      { week: 15, days: ["2 Sam 16-18", "2 Sam 19-21", "2 Sam 22-24", "1 Kgs 1-2", "1 Kgs 3-5", "1 Kgs 6-7", "1 Kgs 8-9"] },
+      { week: 16, days: ["1 Kgs 10-11", "1 Kgs 12-14", "1 Kgs 15-17", "1 Kgs 18-20", "1 Kgs 21-22", "2 Kgs 1-3", "2 Kgs 4-5"] },
+      { week: 17, days: ["2 Kgs 6-8", "2 Kgs 9-11", "2 Kgs 12-14", "2 Kgs 15-17", "2 Kgs 18-19", "2 Kgs 20-22", "2 Kgs 23-25"] },
+      { week: 18, days: ["1 Chr 1-2", "1 Chr 3-5", "1 Chr 6", "1 Chr 7-8", "1 Chr 9-11", "1 Chr 12-14", "1 Chr 15-17"] },
+      { week: 19, days: ["1 Chr 18-21", "1 Chr 22-24", "1 Chr 25-27", "1 Chr 28-2 Chr 1", "2 Chr 2-5", "2 Chr 6-8", "2 Chr 9-12"] },
+      { week: 20, days: ["2 Chr 13-17", "2 Chr 18-20", "2 Chr 21-24", "2 Chr 25-27", "2 Chr 28-31", "2 Chr 32-34", "2 Chr 35-36"] },
+      { week: 21, days: ["Ezra 1-3", "Ezra 4-7", "Ezra 8-10", "Neh 1-3", "Neh 4-6", "Neh 7", "Neh 8-9"] },
+      { week: 22, days: ["Neh 10-11", "Neh 12-13", "Esth 1-5", "Esth 6-10", "Job 1-4", "Job 5-7", "Job 8-10"] },
+      { week: 23, days: ["Job 11-13", "Job 14-16", "Job 17-20", "Job 21-23", "Job 24-28", "Job 29-31", "Job 32-34"] },
+      { week: 24, days: ["Job 35-37", "Job 38-39", "Job 40-42", "Ps 1-8", "Ps 9-16", "Ps 17-20", "Ps 21-25"] },
+      { week: 25, days: ["Ps 26-31", "Ps 32-35", "Ps 36-39", "Ps 40-45", "Ps 46-50", "Ps 51-57", "Ps 58-65"] },
+      { week: 26, days: ["Ps 66-69", "Ps 70-73", "Ps 74-77", "Ps 78-79", "Ps 80-85", "Ps 86-89", "Ps 90-95"] },
+      { week: 27, days: ["Ps 96-102", "Ps 103-105", "Ps 106-107", "Ps 108-114", "Ps 115-118", "Ps 119", "Ps 120-125"] },
+      { week: 28, days: ["Ps 126-132", "Ps 133-139", "Ps 140-145", "Ps 146-150", "Prov 1-3", "Prov 4-6", "Prov 7-9"] },
+      { week: 29, days: ["Prov 10-12", "Prov 13-15", "Prov 16-18", "Prov 19-21", "Prov 22-23", "Prov 24-26", "Prov 27-29"] },
+      { week: 30, days: ["Prov 30-31", "Eccl 1-4", "Eccl 5-8", "Eccl 9-12", "Song", "Isa 1-4", "Isa 5-8"] },
+      { week: 31, days: ["Isa 9-12", "Isa 13-17", "Isa 18-22", "Isa 23-27", "Isa 28-30", "Isa 31-35", "Isa 36-41"] },
+      { week: 32, days: ["Isa 42-44", "Isa 45-48", "Isa 49-53", "Isa 54-58", "Isa 59-63", "Isa 64-66", "Jer 1-3"] },
+      { week: 33, days: ["Jer 4-6", "Jer 7-9", "Jer 10-13", "Jer 14-17", "Jer 18-22", "Jer 23-25", "Jer 26-29"] },
+      { week: 34, days: ["Jer 30-31", "Jer 32-34", "Jer 35-37", "Jer 38-41", "Jer 42-45", "Jer 46-48", "Jer 49-50"] },
+      { week: 35, days: ["Jer 51-52", "Lam 1-2", "Lam 3-5", "Ezek 1-4", "Ezek 5-8", "Ezek 9-12", "Ezek 13-15"] },
+      { week: 36, days: ["Ezek 16-17", "Ezek 18-20", "Ezek 21-22", "Ezek 23-24", "Ezek 25-27", "Ezek 28-30", "Ezek 31-33"] },
+      { week: 37, days: ["Ezek 34-36", "Ezek 37-39", "Ezek 40-42", "Ezek 43-45", "Ezek 46-48", "Dan 1-3", "Dan 4-6"] },
+      { week: 38, days: ["Dan 7-9", "Dan 10-12", "Hos 1-7", "Hos 8-14", "Joel", "Amos 1-5", "Amos 6-9"] },
+      { week: 39, days: ["Obad, Jonah", "Micah", "Nahum", "Hab, Zeph", "Haggai", "Zech 1-7", "Zech 8-14"] },
+      { week: 40, days: ["Malachi", "Matt 1-4", "Matt 5-6", "Matt 7-8", "Matt 9-10", "Matt 11-12", "Matt 13-14"] },
+      { week: 41, days: ["Matt 15-17", "Matt 18-19", "Matt 20-21", "Matt 22-23", "Matt 24-25", "Matt 26", "Matt 27-28"] },
+      { week: 42, days: ["Mark 1-3", "Mark 4-5", "Mark 6-7", "Mark 8-9", "Mark 10-11", "Mark 12-13", "Mark 14"] },
+      { week: 43, days: ["Mark 15-16", "Luke 1", "Luke 2-3", "Luke 4-5", "Luke 6-7", "Luke 8-9", "Luke 10-11"] },
+      { week: 44, days: ["Luke 12-13", "Luke 14-16", "Luke 17-18", "Luke 19-20", "Luke 21-22", "Luke 23-24", "John 1-2"] },
+      { week: 45, days: ["John 3-4", "John 5-6", "John 7-8", "John 9-10", "John 11-12", "John 13-15", "John 16-18"] },
+      { week: 46, days: ["John 19-21", "Acts 1-3", "Acts 4-6", "Acts 7-8", "Acts 9-10", "Acts 11-13", "Acts 14-15"] },
+      { week: 47, days: ["Acts 16-17", "Acts 18-20", "Acts 21-23", "Acts 24-26", "Acts 27-28", "Rom 1-3", "Rom 4-7"] },
+      { week: 48, days: ["Rom 8-10", "Rom 11-13", "Rom 14-16", "1 Cor 1-4", "1 Cor 5-8", "1 Cor 9-11", "1 Cor 12-14"] },
+      { week: 49, days: ["1 Cor 15-16", "2 Cor 1-4", "2 Cor 5-9", "2 Cor 10-13", "Gal 1-3", "Gal 4-6", "Eph 1-3"] },
+      { week: 50, days: ["Eph 4-6", "Philippians", "Colossians", "1 Thess", "2 Thess", "1 Tim", "2 Tim"] },
+      { week: 51, days: ["Titus, Phlm", "Heb 1-6", "Heb 7-10", "Heb 11-13", "James", "1 Pet", "2 Pet"] },
+      { week: 52, days: ["1 John", "2 John, 3 John, Jude", "Rev 1-3", "Rev 4-8", "Rev 9-12", "Rev 13-16", "Rev 17-22"] }
+    ];
+
+    /**
+     * Search Expansion Dictionary so typing full book names (e.g., "Psalms", "Genesis", "Revelation")
+     * reliably matches abbreviations in the schedule ("Ps", "Gen", "Rev").
+     */
+    const BOOK_ALIASES = {
+      genesis: ["gen"],
+      exodus: ["exod"],
+      leviticus: ["lev"],
+      numbers: ["num"],
+      deuteronomy: ["deut"],
+      joshua: ["josh"],
+      judges: ["judg"],
+      samuel: ["sam"],
+      kings: ["kgs"],
+      chronicles: ["chr"],
+      nehemiah: ["neh"],
+      esther: ["esth"],
+      psalms: ["ps"],
+      psalm: ["ps"],
+      proverbs: ["prov"],
+      ecclesiastes: ["eccl"],
+      solomon: ["song"],
+      "song of solomon": ["song"],
+      "song of songs": ["song"],
+      isaiah: ["isa"],
+      jeremiah: ["jer"],
+      lamentations: ["lam"],
+      ezekiel: ["ezek"],
+      daniel: ["dan"],
+      hosea: ["hos"],
+      obadiah: ["obad"],
+      habakkuk: ["hab"],
+      zephaniah: ["zeph"],
+      zechariah: ["zech"],
+      matthew: ["matt"],
+      romans: ["rom"],
+      corinthians: ["cor"],
+      galatians: ["gal"],
+      ephesians: ["eph"],
+      thessalonians: ["thess"],
+      timothy: ["tim"],
+      philemon: ["phlm"],
+      hebrews: ["heb"],
+      peter: ["pet"],
+      revelation: ["rev"]
+    };
+
+    const STORAGE_KEY = "rr_canonical_bible_plan_v1";
+
+    // Application State
+    let state = {
+      completed: {},       // { "1-1": true, ... }
+      notes: {},           // { "1-1": "My reflection...", ... }
+      startDate: `${new Date().getFullYear()}-01-01`,
+      version: "ESV",
+      viewMode: "grid",    // "grid" | "focused"
+      focusedWeek: 1,
+      activeFilter: "all", // "all" | "in-progress" | "completed" | "not-started" | "ot" | "nt"
+      searchQuery: ""
+    };
+
+    let activeNoteKey = null;
+
+    // Load saved state safely
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            completed: parsed.completed || {},
+            notes: parsed.notes || {}
+          };
+        }
+      } catch (err) {
+        console.error("Failed to load saved state:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error("Failed to save state:", err);
+        showToast("Warning: Could not save to browser storage.", "error");
+      }
+    }
+
+    // Show non-intrusive toast message
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bgClass = type === "error" ? "bg-rose-700 text-white" : "bg-navy-900 text-parchment-50 border border-gold-400/50";
+      toast.className = `${bgClass} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === "error" ? "bg-rose-300" : "bg-gold-400"}"></span>
+        <span>${escapeHTML(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Build BibleGateway URL for any reading string
+    function getBibleGatewayURL(passage, version) {
+      // Expand Song -> Song of Solomon & Phlm -> Philemon for unambiguous BibleGateway search
+      let formatted = passage
+        .replace(/\bSong\b/g, "Song of Solomon")
+        .replace(/\bPhlm\b/g, "Philemon");
+      const query = encodeURIComponent(formatted);
+      return `https://www.biblegateway.com/passage/?search=${query}&version=${encodeURIComponent(version)}`;
+    }
+
+    // Calculate which Week & Day corresponds to today based on state.startDate
+    function getTodaySchedulePosition() {
+      const parts = (state.startDate || "").split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) {
+        return { week: 1, day: 1, dayIndex: 0 };
+      }
+      const start = new Date(parts[0], parts[1] - 1, parts[2]);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const diffMs = today.getTime() - start.getTime();
+      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      // Clamp between day 0 (Week 1 Day 1) and day 363 (Week 52 Day 7)
+      const clampedIndex = Math.max(0, Math.min(363, diffDays));
+      const week = Math.floor(clampedIndex / 7) + 1;
+      const day = (clampedIndex % 7) + 1;
+      return { week, day, dayIndex: clampedIndex };
+    }
+
+    // Calculate current consecutive reading streak
+    function calculateStreak() {
+      // Build flat array of 364 booleans
+      const flat = [];
+      for (let w = 1; w <= 52; w++) {
+        for (let d = 1; d <= 7; d++) {
+          flat.push(Boolean(state.completed[`${w}-${d}`]));
+        }
+      }
+
+      const todayIdx = getTodaySchedulePosition().dayIndex;
+      let streak = 0;
+
+      // Count backwards from todayIdx (if today is completed) or yesterday (todayIdx - 1)
+      let cursor = flat[todayIdx] ? todayIdx : todayIdx - 1;
+      while (cursor >= 0 && flat[cursor]) {
+        streak++;
+        cursor--;
+      }
+
+      // If user hasn't reached todayIdx yet or reads ahead, also check longest trailing streak
+      if (streak === 0) {
+        let lastTrue = flat.lastIndexOf(true);
+        while (lastTrue >= 0 && flat[lastTrue]) {
+          streak++;
+          lastTrue--;
+        }
+      }
+      return streak;
+    }
+
+    // Toggle completion for a specific week & day
+    function toggleDayCompletion(week, day) {
+      const key = `${week}-${day}`;
+      if (state.completed[key]) {
+        delete state.completed[key];
+      } else {
+        state.completed[key] = true;
+      }
+      saveState();
+      renderAll();
+    }
+
+    // Toggle all 7 days of a week
+    function toggleWeekCompletion(week) {
+      const allDone = [1, 2, 3, 4, 5, 6, 7].every(d => state.completed[`${week}-${d}`]);
+      for (let d = 1; d <= 7; d++) {
+        const key = `${week}-${d}`;
+        if (allDone) {
+          delete state.completed[key];
+        } else {
+          state.completed[key] = true;
+        }
+      }
+      saveState();
+      renderAll();
+      showToast(allDone ? `Week ${week} marked incomplete.` : `Week ${week} completed!`);
+    }
+
+    // Update Dashboard & Today Spotlight
+    function renderDashboard() {
+      const totalDays = 364;
+      const completedCount = Object.keys(state.completed).length;
+      const percent = Math.round((completedCount / totalDays) * 100);
+
+      let completedWeeks = 0;
+      for (let w = 1; w <= 52; w++) {
+        const weekDone = [1, 2, 3, 4, 5, 6, 7].every(d => state.completed[`${w}-${d}`]);
+        if (weekDone) completedWeeks++;
+      }
+
+      const notesCount = Object.values(state.notes).filter(n => n && n.trim().length > 0).length;
+      const streak = calculateStreak();
+
+      document.getElementById("progress-percent").textContent = `${percent}%`;
+      document.getElementById("days-completed-text").textContent = `${completedCount} / ${totalDays} Days Completed`;
+      document.getElementById("progress-bar-fill").style.width = `${percent}%`;
+      document.getElementById("weeks-completed-text").textContent = `${completedWeeks} / 52`;
+      document.getElementById("streak-text").textContent = `${streak} ${streak === 1 ? "Day" : "Days"}`;
+      document.getElementById("notes-count-text").textContent = `${notesCount} Saved`;
+
+      // Today's Spotlight
+      const pos = getTodaySchedulePosition();
+      const weekObj = READING_PLAN[pos.week - 1];
+      const passage = weekObj.days[pos.day - 1];
+      const todayKey = `${pos.week}-${pos.day}`;
+      const isTodayDone = Boolean(state.completed[todayKey]);
+
+      document.getElementById("today-location-label").textContent = `Week ${pos.week} • Day ${pos.day}`;
+      document.getElementById("today-passage-title").textContent = passage;
+
+      // Testament badge (Matt 1-4 starts on Week 40 Day 2)
+      const isNT = pos.week > 40 || (pos.week === 40 && pos.day >= 2);
+      document.getElementById("today-testament-badge").textContent = isNT ? "New Testament" : "Old Testament";
+
+      const toggleBtn = document.getElementById("btn-toggle-today");
+      const toggleLabel = document.getElementById("btn-toggle-today-label");
+      if (isTodayDone) {
+        toggleBtn.className = "flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-semibold text-sm transition shadow-sm flex items-center justify-center gap-2";
+        toggleLabel.textContent = "Completed Today!";
+      } else {
+        toggleBtn.className = "flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm transition shadow-sm flex items-center justify-center gap-2";
+        toggleLabel.textContent = "Mark Today Complete";
+      }
+
+      const readLink = document.getElementById("btn-read-today");
+      readLink.href = getBibleGatewayURL(passage, state.version);
+    }
+
+    // Check if a week matches active filters & search query
+    function matchesWeekFilterAndSearch(weekObj) {
+      const w = weekObj.week;
+      const doneCount = [1, 2, 3, 4, 5, 6, 7].filter(d => state.completed[`${w}-${d}`]).length;
+
+      // Filter pills
+      if (state.activeFilter === "completed" && doneCount < 7) return false;
+      if (state.activeFilter === "in-progress" && (doneCount === 0 || doneCount === 7)) return false;
+      if (state.activeFilter === "not-started" && doneCount > 0) return false;
+      if (state.activeFilter === "ot" && w > 40) return false;
+      if (state.activeFilter === "nt" && w < 40) return false;
+
+      // Search query
+      const q = state.searchQuery.trim().toLowerCase();
+      if (!q) return true;
+
+      if (`week ${w}`.includes(q) || `wk ${w}`.includes(q) || String(w) === q) {
+        return true;
+      }
+
+      // Expand alias if user typed full book name
+      const searchTerms = [q];
+      for (const [fullName, abbrevs] of Object.entries(BOOK_ALIASES)) {
+        if (fullName.includes(q) || q.includes(fullName)) {
+          searchTerms.push(...abbrevs);
+        }
+      }
+
+      return weekObj.days.some(dayStr => {
+        const lowerDay = dayStr.toLowerCase();
+        return searchTerms.some(term => lowerDay.includes(term));
+      });
+    }
+
+    // Check if an individual day matches search query (for subtle highlight)
+    function doesDayMatchSearch(dayStr) {
+      const q = state.searchQuery.trim().toLowerCase();
+      if (!q) return false;
+      const searchTerms = [q];
+      for (const [fullName, abbrevs] of Object.entries(BOOK_ALIASES)) {
+        if (fullName.includes(q) || q.includes(fullName)) {
+          searchTerms.push(...abbrevs);
+        }
+      }
+      const lowerDay = dayStr.toLowerCase();
+      return searchTerms.some(term => lowerDay.includes(term));
+    }
+
+    // Render View 1: Weekly Grid View
+    function renderGridView() {
+      const grid = document.getElementById("weeks-grid");
+      const emptyState = document.getElementById("empty-search-state");
+      const todayPos = getTodaySchedulePosition();
+
+      const filteredWeeks = READING_PLAN.filter(matchesWeekFilterAndSearch);
+
+      if (filteredWeeks.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filteredWeeks.map(weekObj => {
+        const w = weekObj.week;
+        const doneCount = [1, 2, 3, 4, 5, 6, 7].filter(d => state.completed[`${w}-${d}`]).length;
+        const isWeekComplete = doneCount === 7;
+        const isCurrentWeek = todayPos.week === w;
+
+        const cardBorder = isWeekComplete
+          ? "border-emerald-500/50 bg-parchment-50"
+          : isCurrentWeek
+            ? "border-gold-500 ring-2 ring-gold-400/30 bg-parchment-50"
+            : "border-parchment-300 bg-parchment-50";
+
+        const daysHTML = weekObj.days.map((passage, idx) => {
+          const d = idx + 1;
+          const key = `${w}-${d}`;
+          const isDone = Boolean(state.completed[key]);
+          const hasNote = Boolean(state.notes[key] && state.notes[key].trim().length > 0);
+          const isToday = isCurrentWeek && todayPos.day === d;
+          const isSearchHit = doesDayMatchSearch(passage);
+
+          let pillClasses = "group flex items-center justify-between gap-2 p-2.5 rounded-xl border transition-all ";
+          if (isDone) {
+            pillClasses += "bg-emerald-50/90 border-emerald-300/80 text-emerald-950";
+          } else if (isToday) {
+            pillClasses += "bg-gold-400/15 border-gold-500 text-navy-900 font-medium";
+          } else if (isSearchHit) {
+            pillClasses += "bg-amber-100/80 border-amber-400 text-navy-900";
+          } else {
+            pillClasses += "bg-white hover:bg-parchment-100/80 border-parchment-200 text-slate-800";
+          }
+
+          return `
+            <div class="${pillClasses}">
+              <button
+                type="button"
+                onclick="toggleDayCompletion(${w}, ${d})"
+                class="flex items-center gap-2.5 flex-1 text-left min-w-0"
+                title="Toggle Day ${d}: ${escapeHTML(passage)}"
+              >
+                <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition ${
+                  isDone
+                    ? "bg-emerald-600 border-emerald-600 text-white"
+                    : "border-slate-300 bg-parchment-50 group-hover:border-navy-900"
+                }">
+                  ${isDone ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ""}
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0 w-9">D${d}</span>
+                <span class="text-xs sm:text-sm font-semibold truncate ${isDone ? "line-through text-emerald-900/70" : ""}">
+                  ${escapeHTML(passage)}
+                </span>
+              </button>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="openNoteModal(${w}, ${d})"
+                  class="p-1.5 rounded-lg transition ${
+                    hasNote
+                      ? "text-gold-600 bg-gold-400/20 hover:bg-gold-400/30"
+                      : "text-slate-400 hover:text-navy-900 hover:bg-parchment-200/70"
+                  }"
+                  title="${hasNote ? "View/Edit Reflection Note" : "Add Reflection Note"}"
+                >
+                  <svg class="w-3.5 h-3.5" fill="${hasNote ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+
+                <a
+                  href="${getBibleGatewayURL(passage, state.version)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-parchment-200/70 transition"
+                  title="Read ${escapeHTML(passage)} (${state.version}) on BibleGateway"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article id="week-card-${w}" class="rounded-2xl p-4 sm:p-5 border shadow-xs flex flex-col justify-between gap-3.5 transition ${cardBorder}">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-parchment-200">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openFocusedWeek(${w})"
+                  class="font-serif text-xl sm:text-2xl font-bold text-navy-900 hover:text-gold-600 transition text-left"
+                  title="Open Week ${w} in Focused View"
+                >
+                  Week ${w}
+                </button>
+                ${isCurrentWeek ? `<span class="px-2 py-0.5 rounded-full bg-gold-500 text-navy-950 text-[10px] font-bold uppercase tracking-wider">Current</span>` : ""}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold ${isWeekComplete ? "text-emerald-700" : "text-slate-500"}">
+                  ${doneCount}/7
+                </span>
+                <button
+                  type="button"
+                  onclick="toggleWeekCompletion(${w})"
+                  class="p-1.5 rounded-lg border text-xs font-medium transition ${
+                    isWeekComplete
+                      ? "bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700"
+                      : "bg-parchment-100 border-parchment-300 text-slate-600 hover:bg-navy-900 hover:text-white hover:border-navy-900"
+                  }"
+                  title="${isWeekComplete ? "Unmark entire week" : "Mark entire week complete"}"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              ${daysHTML}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Render View 2: Focused Week View
+    function renderFocusedView() {
+      const w = state.focusedWeek;
+      const weekObj = READING_PLAN[w - 1];
+      const doneCount = [1, 2, 3, 4, 5, 6, 7].filter(d => state.completed[`${w}-${d}`]).length;
+      const isWeekComplete = doneCount === 7;
+      const todayPos = getTodaySchedulePosition();
+
+      // Populate selector dropdown
+      const selectEl = document.getElementById("focused-week-select");
+      if (selectEl.options.length === 0) {
+        selectEl.innerHTML = READING_PLAN.map(item =>
+          `<option value="${item.week}">Week ${item.week}</option>`
+        ).join("");
+      }
+      selectEl.value = String(w);
+
+      document.getElementById("prev-week-btn").disabled = w <= 1;
+      document.getElementById("next-week-btn").disabled = w >= 52;
+      document.getElementById("focused-week-badge").textContent = `${doneCount}/7 Completed`;
+      document.getElementById("focused-week-range").textContent = `${weekObj.days[0]}  —  ${weekObj.days[6]}`;
+      document.getElementById("focused-mark-week-label").textContent = isWeekComplete ? "Unmark Week" : "Complete Entire Week";
+
+      const container = document.getElementById("focused-days-list");
+      container.innerHTML = weekObj.days.map((passage, idx) => {
+        const d = idx + 1;
+        const key = `${w}-${d}`;
+        const isDone = Boolean(state.completed[key]);
+        const noteText = state.notes[key] || "";
+        const isToday = todayPos.week === w && todayPos.day === d;
+
+        return `
+          <div class="bg-parchment-50 rounded-2xl p-5 border ${
+            isDone ? "border-emerald-400/70" : isToday ? "border-gold-500 ring-2 ring-gold-400/20" : "border-parchment-300"
+          } shadow-xs flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Day ${d}</span>
+                  ${isToday ? `<span class="px-2 py-0.5 rounded-full bg-gold-500 text-navy-950 text-[10px] font-bold uppercase">Today</span>` : ""}
+                </div>
+                <h4 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-0.5 ${isDone ? "line-through text-slate-400" : ""}">
+                  ${escapeHTML(passage)}
+                </h4>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <a
+                  href="${getBibleGatewayURL(passage, state.version)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-2 rounded-xl bg-white hover:bg-parchment-100 border border-parchment-300 text-xs font-semibold text-navy-900 transition flex items-center gap-1.5"
+                >
+                  <span>Read (${state.version})</span>
+                  <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+
+                <button
+                  type="button"
+                  onclick="toggleDayCompletion(${w}, ${d})"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+                    isDone
+                      ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                      : "bg-navy-900 text-white hover:bg-navy-850"
+                  }"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>${isDone ? "Done" : "Complete"}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Reflection Box -->
+            <div class="space-y-1.5">
+              <label for="inline-note-${w}-${d}" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Personal Reflection &amp; Notes
+              </label>
+              <textarea
+                id="inline-note-${w}-${d}"
+                rows="3"
+                oninput="updateInlineNote(${w}, ${d}, this.value)"
+                placeholder="Jot down thoughts, prayers, or key takeaways for ${escapeHTML(passage)}..."
+                class="w-full rounded-xl bg-white border border-parchment-300 p-3 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-navy-900 transition"
+              >${escapeHTML(noteText)}</textarea>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Inline note auto-save handler in Focused View
+    function updateInlineNote(week, day, value) {
+      const key = `${week}-${day}`;
+      if (value.trim() === "") {
+        delete state.notes[key];
+      } else {
+        state.notes[key] = value;
+      }
+      saveState();
+      // Update note count badge in dashboard without re-rendering textarea focus
+      const notesCount = Object.values(state.notes).filter(n => n && n.trim().length > 0).length;
+      document.getElementById("notes-count-text").textContent = `${notesCount} Saved`;
+    }
+
+    // Switch to Focused View for a specific week
+    function openFocusedWeek(week) {
+      state.focusedWeek = week;
+      setViewMode("focused");
+    }
+
+    // Switch between Grid and Focused views
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      saveState();
+
+      const gridBtn = document.getElementById("view-grid-btn");
+      const focusedBtn = document.getElementById("view-focused-btn");
+      const gridContainer = document.getElementById("grid-view-container");
+      const focusedContainer = document.getElementById("focused-view-container");
+      const filterBar = document.getElementById("filter-pills-bar");
+
+      if (mode === "grid") {
+        gridBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm flex items-center gap-2";
+        focusedBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:text-navy-900 flex items-center gap-2";
+        gridContainer.classList.remove("hidden");
+        focusedContainer.classList.add("hidden");
+        filterBar.classList.remove("hidden");
+        renderGridView();
+      } else {
+        focusedBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm flex items-center gap-2";
+        gridBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:text-navy-900 flex items-center gap-2";
+        focusedContainer.classList.remove("hidden");
+        gridContainer.classList.add("hidden");
+        filterBar.classList.add("hidden");
+        renderFocusedView();
+      }
+    }
+
+    // Open Reflection Note Modal
+    function openNoteModal(week, day) {
+      activeNoteKey = `${week}-${day}`;
+      const passage = READING_PLAN[week - 1].days[day - 1];
+      document.getElementById("note-modal-subtitle").textContent = `Week ${week} • Day ${day}`;
+      document.getElementById("note-modal-title").textContent = passage;
+      document.getElementById("note-textarea").value = state.notes[activeNoteKey] || "";
+      document.getElementById("note-modal").classList.remove("hidden");
+      document.getElementById("note-textarea").focus();
+    }
+
+    function closeNoteModal() {
+      document.getElementById("note-modal").classList.add("hidden");
+      activeNoteKey = null;
+    }
+
+    // Render entire UI
+    function renderAll() {
+      renderDashboard();
+      if (state.viewMode === "grid") {
+        renderGridView();
+      } else {
+        renderFocusedView();
+      }
+    }
+
+    // Initialize Event Listeners
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+
+      // Sync header inputs
+      const startDateInput = document.getElementById("start-date-input");
+      startDateInput.value = state.startDate;
+      startDateInput.addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.startDate = e.target.value;
+          saveState();
+          renderAll();
+          showToast("Plan start date updated.");
+        }
+      });
+
+      const versionSelect = document.getElementById("version-select");
+      versionSelect.value = state.version;
+      versionSelect.addEventListener("change", (e) => {
+        state.version = e.target.value;
+        saveState();
+        renderAll();
+        showToast(`Bible version set to ${state.version}.`);
+      });
+
+      // Today Spotlight actions
+      document.getElementById("btn-toggle-today").addEventListener("click", () => {
+        const pos = getTodaySchedulePosition();
+        toggleDayCompletion(pos.week, pos.day);
+        const isNowDone = Boolean(state.completed[`${pos.week}-${pos.day}`]);
+        showToast(isNowDone ? "Today's reading marked complete!" : "Today's reading unmarked.");
+      });
+
+      document.getElementById("btn-jump-current-week").addEventListener("click", () => {
+        const pos = getTodaySchedulePosition();
+        if (state.viewMode === "focused") {
+          state.focusedWeek = pos.week;
+          renderFocusedView();
+        } else {
+          // Ensure filters don't hide current week
+          state.activeFilter = "all";
+          state.searchQuery = "";
+          document.getElementById("search-input").value = "";
+          document.getElementById("clear-search-btn").classList.add("hidden");
+          updateFilterPillStyles();
+          renderGridView();
+          const card = document.getElementById(`week-card-${pos.week}`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      });
+
+      // View Switcher buttons
+      document.getElementById("view-grid-btn").addEventListener("click", () => setViewMode("grid"));
+      document.getElementById("view-focused-btn").addEventListener("click", () => {
+        const pos = getTodaySchedulePosition();
+        if (!state.focusedWeek) state.focusedWeek = pos.week;
+        setViewMode("focused");
+      });
+
+      // Search Input
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
+        if (state.viewMode !== "grid") {
+          setViewMode("grid");
+        } else {
+          renderGridView();
+        }
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderGridView();
+      });
+
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.searchQuery = "";
+        state.activeFilter = "all";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        updateFilterPillStyles();
+        renderGridView();
+      });
+
+      // Filter Pills
+      function updateFilterPillStyles() {
+        document.querySelectorAll(".filter-pill").forEach(btn => {
+          const isMatch = btn.dataset.filter === state.activeFilter;
+          btn.className = isMatch
+            ? "filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-white transition"
+            : "filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment-200/80 text-slate-700 hover:bg-parchment-300/70 transition";
+        });
+      }
+
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeFilter = btn.dataset.filter;
+          updateFilterPillStyles();
+          renderGridView();
+        });
+      });
+
+      // Focused View Navigation
+      document.getElementById("focused-week-select").addEventListener("change", (e) => {
+        state.focusedWeek = Number(e.target.value);
+        renderFocusedView();
+      });
+
+      document.getElementById("prev-week-btn").addEventListener("click", () => {
+        if (state.focusedWeek > 1) {
+          state.focusedWeek--;
+          renderFocusedView();
+        }
+      });
+
+      document.getElementById("next-week-btn").addEventListener("click", () => {
+        if (state.focusedWeek < 52) {
+          state.focusedWeek++;
+          renderFocusedView();
+        }
+      });
+
+      document.getElementById("focused-mark-week-btn").addEventListener("click", () => {
+        toggleWeekCompletion(state.focusedWeek);
+      });
+
+      // Reflection Note Modal Actions
+      document.getElementById("close-note-modal").addEventListener("click", closeNoteModal);
+      document.getElementById("cancel-note-btn").addEventListener("click", closeNoteModal);
+
+      document.getElementById("save-note-btn").addEventListener("click", () => {
+        if (!activeNoteKey) return;
+        const text = document.getElementById("note-textarea").value;
+        if (text.trim() === "") {
+          delete state.notes[activeNoteKey];
+        } else {
+          state.notes[activeNoteKey] = text;
+        }
+        saveState();
+        closeNoteModal();
+        renderAll();
+        showToast("Reflection note saved.");
+      });
+
+      document.getElementById("delete-note-btn").addEventListener("click", () => {
+        if (!activeNoteKey) return;
+        delete state.notes[activeNoteKey];
+        saveState();
+        closeNoteModal();
+        renderAll();
+        showToast("Reflection note cleared.");
+      });
+
+      // Settings & Backup Modal Actions
+      const settingsModal = document.getElementById("settings-modal");
+      document.getElementById("btn-settings-modal").addEventListener("click", () => {
+        document.getElementById("reset-confirm-wrapper").classList.remove("hidden");
+        document.getElementById("reset-confirm-actions").classList.add("hidden");
+        settingsModal.classList.remove("hidden");
+      });
+
+      document.getElementById("close-settings-modal").addEventListener("click", () => {
+        settingsModal.classList.add("hidden");
+      });
+
+      // Export JSON
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `bible-reading-plan-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Backup JSON downloaded.");
+      });
+
+      // Import JSON
+      document.getElementById("import-json-input").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          try {
+            const imported = JSON.parse(event.target.result);
+            if (typeof imported !== "object" || imported === null) {
+              throw new Error("Invalid backup format");
+            }
+            state.completed = imported.completed || {};
+            state.notes = imported.notes || {};
+            if (imported.startDate) {
+              state.startDate = imported.startDate;
+              startDateInput.value = state.startDate;
+            }
+            if (imported.version) {
+              state.version = imported.version;
+              versionSelect.value = state.version;
+            }
+            saveState();
+            settingsModal.classList.add("hidden");
+            renderAll();
+            showToast("Progress successfully restored!");
+          } catch (err) {
+            showToast("Invalid JSON backup file.", "error");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      // Reset Confirmation Flow (Inline, no window.confirm)
+      document.getElementById("reset-progress-btn").addEventListener("click", () => {
+        document.getElementById("reset-confirm-wrapper").classList.add("hidden");
+        document.getElementById("reset-confirm-actions").classList.remove("hidden");
+      });
+
+      document.getElementById("confirm-reset-no").addEventListener("click", () => {
+        document.getElementById("reset-confirm-actions").classList.add("hidden");
+        document.getElementById("reset-confirm-wrapper").classList.remove("hidden");
+      });
+
+      document.getElementById("confirm-reset-yes").addEventListener("click", () => {
+        state.completed = {};
+        state.notes = {};
+        saveState();
+        settingsModal.classList.add("hidden");
+        renderAll();
+        showToast("All reading progress and notes have been reset.");
+      });
+
+      // Close modals on Escape key or backdrop click
+      [document.getElementById("note-modal"), settingsModal].forEach(modal => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.classList.add("hidden");
+          }
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeNoteModal();
+          settingsModal.classList.add("hidden");
+        }
+      });
+
+      // Default focused week to current week on first visit if not set
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        state.focusedWeek = getTodaySchedulePosition().week;
+      }
+
+      setViewMode(state.viewMode);
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
