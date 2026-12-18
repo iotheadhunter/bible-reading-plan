@@ -1,940 +1,1829 @@
-<!-- ... existing code ... -->
-        <!-- Plan Start Date & Version Selector + Data Controls -->
-        <div class="flex flex-wrap items-center gap-3 bg-navy-850/90 p-3.5 rounded-2xl border border-slate-700/70">
-          <div class="flex flex-col">
-            <label for="start-date-input" class="text-[11px] uppercase tracking-wider text-parchment-200/70 font-medium mb-1">
-              Plan Start Date
-            </label>
-            <div class="flex items-center gap-1.5">
-              <input
-                type="date"
-                id="start-date-input"
-                value="2027-01-01"
-                class="bg-navy-900 text-parchment-50 text-xs sm:text-sm rounded-xl px-3 py-2 border border-slate-600 focus:outline-none focus:border-gold-400 transition"
-              />
-              <button
-                id="btn-reset-start-2027"
-                type="button"
-                title="Set Start Date to 1 Jan 2027"
-                class="px-2.5 py-2 rounded-xl bg-navy-900 hover:bg-slate-800 text-gold-400 border border-slate-600 text-xs font-semibold transition whitespace-nowrap"
-              >
-                1 Jan 2027
-              </button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berean Bible Society — OT &amp; NT 1 Year Bible Reading Plan</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --border: #e5dfd3;
+      --border-strong: #d3cab9;
+      --text: #1f2937;
+      --muted: #5f6b7a;
+      --indigo-950: #1e1b4b;
+      --indigo-900: #312e81;
+      --indigo-700: #4338ca;
+      --indigo-600: #4f46e5;
+      --indigo-100: #e0e7ff;
+      --indigo-50: #eef2ff;
+      --success-bg: #ecfdf5;
+      --success-border: #86efac;
+      --success-text: #166534;
+      --success-solid: #15803d;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+      --danger: #b91c1c;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(30, 27, 75, 0.06);
+      --shadow-lg: 0 12px 28px rgba(30, 27, 75, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--indigo-950) 0%, var(--indigo-900) 58%, var(--indigo-700) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .brand { max-width: 560px; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c7d2fe;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.3rem, 2.7vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 0.87rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 12px;
+      border-radius: var(--radius);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .control-group label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+    }
+
+    .select-dark {
+      background: var(--indigo-950);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .year-select {
+      border-color: #a5b4fc;
+      color: #e0e7ff;
+      min-width: 96px;
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Dashboard */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .dashboard { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .spotlight {
+      background: linear-gradient(135deg, #ffffff 0%, var(--indigo-50) 100%);
+      border-color: #c7d2fe;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .spotlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--indigo-700);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .badge-soft {
+      background: var(--indigo-100);
+      color: var(--indigo-900);
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .spotlight-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .spotlight-passages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .passage-chip {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 140px;
+      flex: 1;
+    }
+
+    .passage-chip-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--indigo-700);
+    }
+
+    .passage-chip-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--indigo-950);
+    }
+
+    .spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-primary { background: var(--indigo-700); color: #fff; }
+    .btn-primary:hover { background: var(--indigo-600); }
+    .btn-success { background: var(--success-solid); color: #fff; }
+    .btn-outline { background: #fff; color: var(--indigo-900); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    /* Progress */
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .progress-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .progress-pct {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--indigo-900);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: #e9e4da;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo-600), var(--indigo-900));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--indigo-950);
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      background: #e7e1d5;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .view-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .view-tab.active {
+      background: var(--indigo-900);
+      color: #fff;
+    }
+
+    .search-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      max-width: 360px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 32px 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: 2px solid #a5b4fc;
+      border-color: var(--indigo-600);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.visible { display: block; }
+
+    .status-select {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Month Navigation */
+    .month-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .month-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .month-select {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--indigo-950);
+      cursor: pointer;
+    }
+
+    /* Day Cards (Month View) */
+    .days-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-card.done {
+      background: #f4fbf7;
+      border-color: var(--success-border);
+    }
+
+    .day-card.today {
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.16), var(--shadow);
+    }
+
+    .day-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .day-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--indigo-950);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .portions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .portions { grid-template-columns: 1fr; }
+    }
+
+    .portion-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .portion-row.done {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .portion-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .checkbox-ui {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #94a3b8;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .portion-row.done .checkbox-ui {
+      background: var(--success-solid);
+      border-color: var(--success-solid);
+    }
+
+    .portion-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .portion-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .portion-ref {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--indigo-950);
+    }
+
+    .portion-row.done .portion-ref {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .bg-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--indigo-700);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #c7d2fe;
+      background: var(--indigo-50);
+      white-space: nowrap;
+    }
+
+    .bg-link:hover { background: var(--indigo-100); }
+
+    .note-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .note-box textarea {
+      width: 100%;
+      min-height: 46px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .note-box textarea:focus {
+      outline: 2px solid #a5b4fc;
+      background: #fff;
+    }
+
+    .saved-hint {
+      color: var(--success-text);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .saved-hint.show { opacity: 1; }
+
+    /* All 365 Days List View */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.84rem;
+    }
+
+    thead th {
+      background: var(--indigo-950);
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      position: sticky;
+      top: 0;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr.done {
+      background: #f4fbf7;
+    }
+
+    tbody tr.today {
+      background: var(--indigo-50);
+    }
+
+    tbody td {
+      padding: 8px 12px;
+      vertical-align: middle;
+    }
+
+    .mini-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mini-check.done span:last-child {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .mini-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid #94a3b8;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .mini-check.done .mini-box {
+      background: var(--success-solid);
+      border-color: var(--success-solid);
+    }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 27, 75, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 2px 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--indigo-950);
+    }
+
+    .modal-close {
+      border: 0;
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .data-section {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .data-section h4 { margin: 0 0 4px; font-size: 0.9rem; color: var(--indigo-950); }
+    .data-section p { margin: 0 0 10px; font-size: 0.8rem; color: var(--muted); }
+
+    .toast-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--indigo-950);
+      color: #fff;
+      border-left: 4px solid #818cf8;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+
+    footer a {
+      color: var(--indigo-700);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="hero">
+      <div class="brand">
+        <span class="eyebrow">Berean Bible Society • 365-Day Plan</span>
+        <h1>Old Testament &amp; New Testament 1 Year Bible Reading Plan</h1>
+        <p>Read through the Old and New Testaments together in one year. Every year starts on 1 January.</p>
+      </div>
+
+      <div class="hero-controls">
+        <div class="control-group">
+          <label for="year-select">Reading Year</label>
+          <select id="year-select" class="select-dark year-select" aria-label="Select Reading Year">
+            <option value="2026">2026</option>
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="version-select">Version</label>
+          <select id="version-select" class="select-dark" aria-label="Select Bible Version">
+            <option value="KJV">KJV</option>
+            <option value="NKJV">NKJV</option>
+            <option value="ESV">ESV</option>
+            <option value="NIV">NIV</option>
+            <option value="NLT">NLT</option>
+            <option value="NASB">NASB</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-open-data" class="btn-ghost-dark">Backup / Reset</button>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+      <div class="card spotlight">
+        <div>
+          <div class="spotlight-top">
+            <span class="badge" id="spotlight-badge">Day 1 Preview</span>
+            <span class="badge badge-soft" id="spotlight-year-pill">Year 2027</span>
+          </div>
+          <div class="spotlight-meta" id="spotlight-meta">Day 1 (1 Jan 2027, Fri)</div>
+          <div class="spotlight-passages">
+            <div class="passage-chip">
+              <span class="passage-chip-label">Old Testament</span>
+              <span class="passage-chip-text" id="spotlight-ot">Gen. 1-2</span>
+            </div>
+            <div class="passage-chip">
+              <span class="passage-chip-label">New Testament</span>
+              <span class="passage-chip-text" id="spotlight-nt">Mat. 1</span>
             </div>
           </div>
+        </div>
 
-          <div class="flex flex-col">
-            <label for="version-select" class="text-[11px] uppercase tracking-wider text-parchment-200/70 font-medium mb-1">
-              Bible Version
-            </label>
-<!-- ... existing code ... -->
+        <div class="spotlight-actions">
+          <button type="button" id="btn-toggle-spotlight" class="btn btn-primary">Mark Day Complete</button>
+          <a id="btn-read-ot" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Read OT ↗</a>
+          <a id="btn-read-nt" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Read NT ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="progress-header">
+          <div>
+            <div class="progress-title" id="progress-title">2027 Progress</div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:2px;" id="days-completed-text">0 / 365 days completed</div>
+          </div>
+          <div class="progress-pct" id="progress-pct">0%</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="streak-text">0 Days</div>
+            <div class="stat-lbl">Current Streak</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="months-done-text">0 / 12</div>
+            <div class="stat-lbl">Months Done</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="weeks-done-text">0 / 52</div>
+            <div class="stat-lbl">Weeks Done</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="toolbar">
+      <div class="view-tabs" role="tablist" aria-label="View mode">
+        <button type="button" id="tab-month" class="view-tab active" role="tab" aria-selected="true">
+          Month View
+        </button>
+        <button type="button" id="tab-list" class="view-tab" role="tab" aria-selected="false">
+          All 365 Days List
+        </button>
+      </div>
+
+      <div class="search-filter-group">
+        <div class="search-wrap">
           <input
             type="text"
             id="search-input"
-            placeholder="Search book, chapter, week, or date (e.g., Psalms, 8 Jan, Dec)..."
-            class="w-full pl-10 pr-9 py-2 rounded-xl bg-white border border-parchment-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 transition"
+            class="search-input"
+            placeholder="Search book, chapter, date (1 Jan), Fri, Day 100..."
+            aria-label="Search reading plan"
           />
-          <button
-            id="clear-search-btn"
-<!-- ... existing code ... -->
-    const STORAGE_KEY = "rr_canonical_bible_plan_v2";
-    const DEFAULT_START_DATE = "2027-01-01";
-    const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const SHORT_WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const LONG_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+          <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
 
-    // Application State
-    let state = {
-      completed: {},       // { "1-1": true, ... }
-      notes: {},           // { "1-1": "My reflection...", ... }
-      startDate: DEFAULT_START_DATE,
-      version: "ESV",
-      viewMode: "grid",    // "grid" | "focused"
-      focusedWeek: 1,
-      activeFilter: "all", // "all" | "in-progress" | "completed" | "not-started" | "ot" | "nt"
-      searchQuery: ""
+        <select id="status-filter" class="status-select" aria-label="Filter by completion status">
+          <option value="all">All Days</option>
+          <option value="incomplete">Incomplete</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Month / Focused View -->
+    <section id="month-view">
+      <div class="month-nav">
+        <div class="month-nav-group">
+          <button type="button" id="btn-prev-month" class="btn btn-outline btn-sm">&larr; Prev</button>
+          <select id="month-select" class="month-select" aria-label="Select Month"></select>
+          <button type="button" id="btn-next-month" class="btn btn-outline btn-sm">Next &rarr;</button>
+        </div>
+        <div class="month-nav-group">
+          <span class="badge badge-soft" id="month-progress-badge">0 / 31 Done</span>
+        </div>
+      </div>
+      <div id="month-days-list" class="days-grid"></div>
+      <div id="month-empty" class="empty hidden">No readings in this month match your filter.</div>
+    </section>
+
+    <!-- All 365 Days List View -->
+    <section id="list-view" class="hidden">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Day &amp; Date</th>
+              <th>Old Testament</th>
+              <th>New Testament</th>
+              <th>Status</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="list-tbody"></tbody>
+        </table>
+      </div>
+      <div id="list-empty" class="empty hidden" style="margin-top:10px;">
+        No readings match your search or filter.
+      </div>
+    </section>
+
+    <footer>
+      For daily devotional articles from Berean Bible Society, visit
+      <a href="https://bereanbiblesociety.org/category/two-minutes-with-the-bible/" target="_blank" rel="noopener noreferrer">
+        Two Minutes with the Bible ↗
+      </a>
+    </footer>
+  </div>
+
+  <!-- Note Modal (for List View) -->
+  <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:0.78rem;color:var(--indigo-700);font-weight:700;" id="note-modal-sub">Day 1 (1 Jan 2027, Fri)</div>
+          <h3 id="note-modal-title">Gen. 1-2; Mat. 1</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-note-modal" aria-label="Close">&times;</button>
+      </div>
+      <textarea
+        id="note-modal-textarea"
+        rows="5"
+        style="width:100%;border:1px solid var(--border-strong);border-radius:10px;padding:10px;font-size:0.9rem;"
+        placeholder="Write your reflection or takeaway..."
+      ></textarea>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;">
+        <button type="button" id="delete-note-btn" class="btn btn-outline btn-sm" style="color:var(--danger);">Delete</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="cancel-note-btn" class="btn btn-outline btn-sm">Cancel</button>
+          <button type="button" id="save-note-btn" class="btn btn-primary btn-sm">Save Note</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore / Reset Modal -->
+  <div id="data-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="data-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:0.78rem;color:var(--indigo-700);font-weight:700;" id="data-modal-year-label">Year 2027</div>
+          <h3 id="data-modal-title">Backup &amp; Settings</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-data-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="data-section">
+        <h4>Export Backup (JSON)</h4>
+        <p>Download all your reading progress and notes across every year so you can transfer devices.</p>
+        <button type="button" id="btn-export-json" class="btn btn-primary btn-sm">Download Backup JSON</button>
+      </div>
+
+      <div class="data-section">
+        <h4>Import Backup (JSON)</h4>
+        <p>Restore progress and notes from a previously exported JSON backup file.</p>
+        <input type="file" id="import-json-input" accept=".json,application/json" style="font-size:0.82rem;width:100%;" />
+      </div>
+
+      <div class="data-section" style="border-color:#fecaca;background:#fef2f2;">
+        <h4 style="color:var(--danger);">Reset Selected Year</h4>
+        <p id="reset-desc">Clear all checkmarks and notes for 2027 only.</p>
+        <div id="reset-step-1">
+          <button type="button" id="btn-reset-prompt" class="btn btn-outline btn-sm" style="color:var(--danger);border-color:#fca5a5;">
+            Reset Year Progress
+          </button>
+        </div>
+        <div id="reset-step-2" class="hidden" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span style="font-size:0.8rem;font-weight:700;color:var(--danger);">Confirm reset?</span>
+          <button type="button" id="btn-reset-confirm" class="btn btn-danger btn-sm">Yes, Clear Year</button>
+          <button type="button" id="btn-reset-cancel" class="btn btn-outline btn-sm">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    // Exact 365-day Berean Bible Society Old Testament & New Testament Plan: [OT, NT]
+    const PLAN_DATA = [
+      ["Gen. 1-2", "Mat. 1"], ["Gen. 3-5", "Mat. 2"], ["Gen. 6-8", "Mat. 3"], ["Gen. 9-11", "Mat. 4"],
+      ["Gen. 12-14", "Mat. 5:1-26"], ["Gen. 15-17", "Mat. 5:27-48"], ["Gen. 18-19", "Mat. 6"], ["Gen. 20-22", "Mat. 7"],
+      ["Gen. 23-24", "Mat. 8"], ["Gen. 25-26", "Mat. 9:1-17"], ["Gen. 27-28", "Mat. 9:18-38"], ["Gen. 29-30", "Mat. 10:1-23"],
+      ["Gen. 31-32", "Mat. 10:24-42"], ["Gen. 33-35", "Mat. 11"], ["Gen. 36-37", "Mat. 12:1-21"], ["Gen. 38-40", "Mat. 12:22-50"],
+      ["Gen. 41", "Mat. 13:1-32"], ["Gen. 42-43", "Mat. 13:33-58"], ["Gen. 44-45", "Mat. 14:1-21"], ["Gen. 46-48", "Mat. 14:22-36"],
+      ["Gen. 49-50", "Mat. 15:1-20"], ["Ex. 1-3", "Mat. 15:21-39"], ["Ex. 4-6", "Mat. 16"], ["Ex. 7-8", "Mat. 17"],
+      ["Ex. 9-10", "Mat. 18:1-20"], ["Ex. 11-12", "Mat. 18:21-35"], ["Ex. 13-15", "Mat. 19:1-15"], ["Ex. 16-18", "Mat. 19:16-30"],
+      ["Ex. 19-21", "Mat. 20:1-16"], ["Ex. 22-24", "Mat. 20:17-34"], ["Ex. 25-26", "Mat. 21:1-22"], ["Ex. 27-28", "Mat. 21:23-46"],
+      ["Ex. 29-30", "Mat. 22:1-22"], ["Ex. 31-33", "Mat. 22:23-46"], ["Ex. 34-36", "Mat. 23:1-22"], ["Ex. 37-38", "Mat. 23:23-39"],
+      ["Ex. 39-40", "Mat. 24:1-22"], ["Lev. 1-3", "Mat. 24:23-51"], ["Lev. 4-6", "Mat. 25:1-30"], ["Lev. 7-9", "Mat. 25:31-46"],
+      ["Lev. 10-12", "Mat. 26:1-19"], ["Lev. 13", "Mat. 26:20-54"], ["Lev. 14", "Mat. 26:55-75"], ["Lev. 15-17", "Mat. 27:1-31"],
+      ["Lev. 18-19", "Mat. 27:32-66"], ["Lev. 20-21", "Mat. 28"], ["Lev. 22-23", "Mk. 1:1-22"], ["Lev. 24-25", "Mk. 1:23-45"],
+      ["Lev. 26-27", "Mk. 2"], ["Num. 1-2", "Mk. 3:1-21"], ["Num. 3-4", "Mk. 3:22-35"], ["Num. 5-6", "Mk. 4:1-20"],
+      ["Num. 7", "Mk. 4:21-41"], ["Num. 8-10", "Mk. 5:1-20"], ["Num. 11-13", "Mk. 5:21-43"], ["Num. 14-15", "Mk. 6:1-32"],
+      ["Num. 16-17", "Mk. 6:33-56"], ["Num. 18-20", "Mk. 7:1-13"], ["Num. 21-25", "Mk. 7:14-8:21"], ["Num. 26-27", "Mk. 8:22-38"],
+      ["Num. 28-29", "Mk. 9:1-29"], ["Num. 30-31", "Mk. 9:30-50"], ["Num. 32-33", "Mk. 10:1-31"], ["Num. 34-36", "Mk. 10:32-52"],
+      ["Deut. 1-2", "Mk. 11:1-19"], ["Deut. 3-4", "Mk. 11:20-33"], ["Deut. 5-7", "Mk. 12:1-27"], ["Deut. 8-10", "Mk. 12:28-44"],
+      ["Deut. 11-13", "Mk. 13:1-13"], ["Deut. 14-16", "Mk. 13:14-37"], ["Deut. 17-19", "Mk. 14:1-25"], ["Deut. 20-22", "Mk. 14:26-50"],
+      ["Deut. 23-25", "Mk. 14:51-72"], ["Deut. 26-27", "Mk. 15:1-26"], ["Deut. 28", "Mk. 15:27-47"], ["Deut. 29-30", "Mk. 16"],
+      ["Deut. 31-32", "Lk. 1:1-23"], ["Deut. 33-34", "Lk. 1:24-56"], ["Jos. 1-3", "Lk. 1:57-80"], ["Jos. 4-6", "Lk. 2:1-24"],
+      ["Jos. 7-8", "Lk. 2:25-52"], ["Jos. 9-10", "Lk. 3"], ["Jos. 11-13", "Lk. 4:1-32"], ["Jos. 14-15", "Lk. 4:33-44"],
+      ["Jos. 16-18", "Lk. 5:1-16"], ["Jos. 19-20", "Lk. 5:17-39"], ["Jos. 21-22", "Lk. 6:1-26"], ["Jos. 23-24", "Lk. 6:27-49"],
+      ["Jdg. 1-2", "Lk. 7:1-30"], ["Jdg. 3-5", "Lk. 7:31-50"], ["Jdg. 6-7", "Lk. 8:1-21"], ["Jdg. 8-9", "Lk. 8:22-56"],
+      ["Jdg. 10-11", "Lk. 9:1-36"], ["Jdg. 12-14", "Lk. 9:37-62"], ["Jdg. 15-17", "Lk. 10:1-24"], ["Jdg. 18-19", "Lk. 10:25-42"],
+      ["Jdg. 20-21", "Lk. 11:1-28"], ["Ruth 1-4", "Lk. 11:29-54"], ["1Sa. 1-3", "Lk. 12:1-34"], ["1Sa. 4-6", "Lk. 12:35-59"],
+      ["1Sa. 7-9", "Lk. 13:1-21"], ["1Sa. 10-12", "Lk. 13:22-35"], ["1Sa. 13-14", "Lk. 14:1-24"], ["1Sa. 15-16", "Lk. 14:25-35"],
+      ["1Sa. 17-18", "Lk. 15:1-10"], ["1Sa. 19-21", "Lk. 15:11-32"], ["1Sa. 22-24", "Lk. 16:1-18"], ["1Sa. 25-26", "Lk. 16:19-31"],
+      ["1Sa. 27-29", "Lk. 17:1-19"], ["1Sa. 30-31", "Lk. 17:20-37"], ["2Sa. 1-3", "Lk. 18:1-17"], ["2Sa. 4-6", "Lk. 18:18-43"],
+      ["2Sa. 7-9", "Lk. 19:1-28"], ["2Sa. 10-12", "Lk. 19:29-48"], ["2Sa. 13-14", "Lk. 20:1-26"], ["2Sa. 15-16", "Lk. 20:27-47"],
+      ["2Sa. 17-18", "Lk. 21:1-19"], ["2Sa. 19-20", "Lk. 21:20-38"], ["2Sa. 21-22", "Lk. 22:1-30"], ["2Sa. 23-24", "Lk. 22:31-53"],
+      ["1Ki. 1-2", "Lk. 22:54-71"], ["1Ki. 3-5", "Lk. 23:1-26"], ["1Ki. 6-7", "Lk. 23:27-38"], ["1Ki. 8-9", "Lk. 23:39-56"],
+      ["1Ki. 10-11", "Lk. 24:1-35"], ["1Ki. 12-13", "Lk. 24:36-53"], ["1Ki. 14-15", "Jn. 1:1-28"], ["1Ki. 16-18", "Jn. 1:29-51"],
+      ["1Ki. 19-20", "Jn. 2"], ["1Ki. 21-22", "Jn. 3:1-21"], ["2Ki. 1-3", "Jn. 3:22-36"], ["2Ki. 4-5", "Jn. 4:1-30"],
+      ["2Ki. 6-8", "Jn. 4:31-54"], ["2Ki. 9-11", "Jn. 5:1-24"], ["2Ki. 12-14", "Jn. 5:25-47"], ["2Ki. 15-17", "Jn. 6:1-21"],
+      ["2Ki. 18-19", "Jn. 6:22-44"], ["2Ki. 20-22", "Jn. 6:45-71"], ["2Ki. 23-25", "Jn. 7:1-31"], ["1Chr. 1-2", "Jn. 7:32-53"],
+      ["1Chr. 3-5", "Jn. 8:1-20"], ["1Chr. 6-7", "Jn. 8:21-36"], ["1Chr. 8-10", "Jn. 8:37-59"], ["1Chr. 11-13", "Jn. 9:1-23"],
+      ["1Chr. 14-16", "Jn. 9:24-41"], ["1Chr. 17-19", "Jn. 10:1-21"], ["1Chr. 20-22", "Jn. 10:22-42"], ["1Chr. 23-25", "Jn. 11:1-17"],
+      ["1Chr. 26-27", "Jn. 11:18-46"], ["1Chr. 28-29", "Jn. 11:47-57"], ["2Chr. 1-3", "Jn. 12:1-19"], ["2Chr. 4-6", "Jn. 12:20-50"],
+      ["2Chr. 7-9", "Jn. 13:1-17"], ["2Chr. 10-12", "Jn. 13:18-38"], ["2Chr. 13-16", "Jn. 14"], ["2Chr. 17-19", "Jn. 15"],
+      ["2Chr. 20-22", "Jn. 16:1-15"], ["2Chr. 23-25", "Jn. 16:16-33"], ["2Chr. 26-28", "Jn. 17"], ["2Chr. 29-31", "Jn. 18:1-23"],
+      ["2Chr. 32-33", "Jn. 18:24-40"], ["2Chr. 34-36", "Jn. 19:1-22"], ["Ezra 1-2", "Jn. 19:23-42"], ["Ezra 3-5", "Jn. 20"],
+      ["Ezra 6-8", "Jn. 21"], ["Ezra 9-10", "Acts 1"], ["Neh. 1-3", "Acts 2:1-13"], ["Neh. 4-6", "Acts 2:14-47"],
+      ["Neh. 7-8", "Acts 3"], ["Neh. 9-11", "Acts 4:1-22"], ["Neh. 12-13", "Acts 4:23-37"], ["Est. 1-3", "Acts 5:1-16"],
+      ["Est. 4-6", "Acts 5:17-42"], ["Est. 7-10", "Acts 6"], ["Job 1-3", "Acts 7:1-19"], ["Job 4-6", "Acts 7:20-43"],
+      ["Job 7-9", "Acts 7:44-60"], ["Job 10-12", "Acts 8:1-25"], ["Job 13-15", "Acts 8:26-40"], ["Job 16-18", "Acts 9:1-22"],
+      ["Job 19-20", "Acts 9:23-43"], ["Job 21-22", "Acts 10:1-23"], ["Job 23-25", "Acts 10:24-48"], ["Job 26-28", "Acts 11"],
+      ["Job 29-30", "Acts 12"], ["Job 31-32", "Acts 13:1-23"], ["Job 33-34", "Acts 13:24-52"], ["Job 35-37", "Acts 14"],
+      ["Job 38-39", "Acts 15:1-21"], ["Job 40-42", "Acts 15:22-41"], ["Psa. 1-3", "Acts 16:1-15"], ["Psa. 4-6", "Acts 16:16-40"],
+      ["Psa. 7-9", "Acts 17:1-15"], ["Psa. 10-12", "Acts 17:16-34"], ["Psa. 13-16", "Acts 18"], ["Psa. 17-18", "Acts 19:1-20"],
+      ["Psa. 19-21", "Acts 19:21-41"], ["Psa. 22-24", "Acts 20:1-16"], ["Psa. 25-27", "Acts 20:17-38"], ["Psa. 28-30", "Acts 21:1-14"],
+      ["Psa. 31-33", "Acts 21:15-40"], ["Psa. 34-35", "Acts 22"], ["Psa. 36-37", "Acts 23:1-11"], ["Psa. 38-40", "Acts 23:12-35"],
+      ["Psa. 41-43", "Acts 24"], ["Psa. 44-46", "Acts 25"], ["Psa. 47-49", "Acts 26"], ["Psa. 50-52", "Acts 27:1-25"],
+      ["Psa. 53-55", "Acts 27:26-44"], ["Psa. 56-58", "Acts 28:1-15"], ["Psa. 59-61", "Acts 28:16-31"], ["Psa. 62-64", "Rom. 1"],
+      ["Psa. 65-67", "Rom. 2"], ["Psa. 68-69", "Rom. 3"], ["Psa. 70-72", "Rom. 4"], ["Psa. 73-74", "Rom. 5"],
+      ["Psa. 75-77", "Rom. 6"], ["Psa. 78", "Rom. 7"], ["Psa. 79-81", "Rom. 8:1-18"], ["Psa. 82-84", "Rom. 8:19-39"],
+      ["Psa. 85-87", "Rom. 9"], ["Psa. 88-89", "Rom. 10"], ["Psa. 90-92", "Rom. 11:1-21"], ["Psa. 93-95", "Rom. 11:22-36"],
+      ["Psa. 96-98", "Rom. 12"], ["Psa. 99-102", "Rom. 13"], ["Psa. 103-104", "Rom. 14"], ["Psa. 105-106", "Rom. 15:1-21"],
+      ["Psa. 107-108", "Rom. 15:22-33"], ["Psa. 109-111", "Rom. 16"], ["Psa. 112-115", "1Cor. 1"], ["Psa. 116-118", "1Cor. 2"],
+      ["Psa. 119:1-48", "1Cor. 3"], ["Psa. 119:49-104", "1Cor. 4"], ["Psa. 119:105-176", "1Cor. 5"], ["Psa. 120-123", "1Cor. 6"],
+      ["Psa. 124-127", "1Cor. 7:1-24"], ["Psa. 128-131", "1Cor. 7:25-40"], ["Psa. 132-135", "1Cor. 8"], ["Psa. 136-138", "1Cor. 9"],
+      ["Psa. 139-141", "1Cor. 10:1-13"], ["Psa. 142-144", "1Cor. 10:14-33"], ["Psa. 145-147", "1Cor. 11:1-15"], ["Psa. 148-150", "1Cor. 11:16-34"],
+      ["Pro. 1-2", "1Cor. 12"], ["Pro. 3-4", "1Cor. 13"], ["Pro. 5-6", "1Cor. 14:1-20"], ["Pro. 7-8", "1Cor. 14:21-40"],
+      ["Pro. 9-10", "1Cor. 15:1-32"], ["Pro. 11-12", "1Cor. 15:33-58"], ["Pro. 13-14", "1Cor. 16"], ["Pro. 15-16", "2Cor. 1"],
+      ["Pro. 17-18", "2Cor. 2"], ["Pro. 19-20", "2Cor. 3"], ["Pro. 21-22", "2Cor. 4"], ["Pro. 23-24", "2Cor. 5"],
+      ["Pro. 25-27", "2Cor. 6"], ["Pro. 28-29", "2Cor. 7"], ["Pro. 30-31", "2Cor. 8"], ["Ecc. 1-3", "2Cor. 9"],
+      ["Ecc. 4-6", "2Cor. 10"], ["Ecc. 7-9", "2Cor. 11:1-15"], ["Ecc. 10-12", "2Cor. 11:16-33"], ["Song. 1-3", "2Cor. 12"],
+      ["Song. 4-5", "2Cor. 13"], ["Song. 6-8", "Gal. 1"], ["Isa. 1-3", "Gal. 2"], ["Isa. 4-6", "Gal. 3"],
+      ["Isa. 7-9", "Gal. 4"], ["Isa. 10-12", "Gal. 5"], ["Isa. 13-15", "Gal. 6"], ["Isa. 16-18", "Eph. 1"],
+      ["Isa. 19-21", "Eph. 2"], ["Isa. 22-23", "Eph. 3"], ["Isa. 24-26", "Eph. 4"], ["Isa. 27-28", "Eph. 5"],
+      ["Isa. 29-30", "Eph. 6"], ["Isa. 31-33", "Phi. 1"], ["Isa. 34-36", "Phi. 2"], ["Isa. 37-38", "Phi. 3"],
+      ["Isa. 39-40", "Phi. 4"], ["Isa. 41-42", "Col. 1"], ["Isa. 43-44", "Col. 2"], ["Isa. 45-47", "Col. 3"],
+      ["Isa. 48-49", "Col. 4"], ["Isa. 50-52", "1Th. 1"], ["Isa. 53-55", "1Th. 2"], ["Isa. 56-58", "1Th. 3"],
+      ["Isa. 59-61", "1Th. 4"], ["Isa. 62-64", "1Th. 5"], ["Isa. 65-66", "2Th. 1"], ["Jer. 1-2", "2Th. 2"],
+      ["Jer. 3-4", "2Th. 3"], ["Jer. 5-6", "1Ti. 1"], ["Jer. 7-8", "1Ti. 2"], ["Jer. 9-10", "1Ti. 3"],
+      ["Jer. 11-13", "1Ti. 4"], ["Jer. 14-16", "1Ti. 5"], ["Jer. 17-19", "1Ti. 6"], ["Jer. 20-22", "2Ti. 1"],
+      ["Jer. 23-24", "2Ti. 2"], ["Jer. 25-26", "2Ti. 3"], ["Jer. 27-28", "2Ti. 4"], ["Jer. 29-30", "Tit. 1"],
+      ["Jer. 31-32", "Tit. 2"], ["Jer. 33-35", "Tit. 3"], ["Jer. 36-37", "Phile."], ["Jer. 38-39", "Heb. 1"],
+      ["Jer. 40-42", "Heb. 2"], ["Jer. 43-45", "Heb. 3"], ["Jer. 46-48", "Heb. 4"], ["Jer. 49-50", "Heb. 5"],
+      ["Jer. 51-52", "Heb. 6"], ["Lam. 1-2", "Heb. 7"], ["Lam. 3-5", "Heb. 8"], ["Eze. 1-3", "Heb. 9"],
+      ["Eze. 4-6", "Heb. 10:1-23"], ["Eze. 7-9", "Heb. 10:24-39"], ["Eze. 10-12", "Heb. 11:1-19"], ["Eze. 13-15", "Heb. 11:20-40"],
+      ["Eze. 16", "Heb. 12"], ["Eze. 17-19", "Heb. 13"], ["Eze. 20-21", "Ja. 1"], ["Eze. 22-23", "Ja. 2"],
+      ["Eze. 24-26", "Ja. 3"], ["Eze. 27-28", "Ja. 4"], ["Eze. 29-31", "Ja. 5"], ["Eze. 32-33", "1Pe. 1"],
+      ["Eze. 34-35", "1Pe. 2"], ["Eze. 36-37", "1Pe. 3"], ["Eze. 38-39", "1Pe. 4"], ["Eze. 40", "1Pe. 5"],
+      ["Eze. 41-42", "2Pe. 1"], ["Eze. 43-44", "2Pe. 2"], ["Eze. 45-46", "2Pe. 3"], ["Eze. 47-48", "1 Jn. 1"],
+      ["Dan. 1-2", "1 Jn. 2"], ["Dan. 3-4", "1 Jn. 3"], ["Dan. 5-6", "1 Jn. 4"], ["Dan. 7-8", "1 Jn. 5"],
+      ["Dan. 9-10", "2 Jn."], ["Dan. 11-12", "3 Jn."], ["Hos. 1-4", "Jude"], ["Hos. 5-8", "Rev. 1"],
+      ["Hos. 9-11", "Rev. 2"], ["Hos. 12-14", "Rev. 3"], ["Joel", "Rev. 4"], ["Am. 1-3", "Rev. 5"],
+      ["Am. 4-6", "Rev. 6"], ["Am. 7-9", "Rev. 7"], ["Oba.", "Rev. 8"], ["Jon.", "Rev. 9"],
+      ["Mic. 1-3", "Rev. 10"], ["Mic. 4-5", "Rev. 11"], ["Mic. 6-7", "Rev. 12"], ["Nah.", "Rev. 13"],
+      ["Hab.", "Rev. 14"], ["Zeph.", "Rev. 15"], ["Hag.", "Rev. 16"], ["Zec. 1-3", "Rev. 17"],
+      ["Zec. 4-6", "Rev. 18"], ["Zec. 7-9", "Rev. 19"], ["Zec. 10-12", "Rev. 20"], ["Zec. 13-14", "Rev. 21"],
+      ["Mal.", "Rev. 22"]
+    ];
+
+    const BOOK_ALIASES = {
+      genesis: ["gen"], exodus: ["ex."], leviticus: ["lev"], numbers: ["num"],
+      deuteronomy: ["deut"], joshua: ["jos"], judges: ["jdg"], ruth: ["ruth"],
+      samuel: ["1sa", "2sa"], kings: ["1ki", "2ki"], chronicles: ["1chr", "2chr"],
+      ezra: ["ezra"], nehemiah: ["neh"], esther: ["est"], job: ["job"],
+      psalms: ["psa"], psalm: ["psa"], proverbs: ["pro"], ecclesiastes: ["ecc"],
+      song: ["song"], isaiah: ["isa"], jeremiah: ["jer"], lamentations: ["lam"],
+      ezekiel: ["eze"], daniel: ["dan"], hosea: ["hos"], joel: ["joel"],
+      amos: ["am."], obadiah: ["oba"], jonah: ["jon"], micah: ["mic"],
+      nahum: ["nah"], habakkuk: ["hab"], zephaniah: ["zeph"], haggai: ["hag"],
+      zechariah: ["zec"], malachi: ["mal"], matthew: ["mat"], mark: ["mk."],
+      luke: ["lk."], john: ["jn."], acts: ["acts"], romans: ["rom"],
+      corinthians: ["1cor", "2cor"], galatians: ["gal"], ephesians: ["eph"],
+      philippians: ["phi"], colossians: ["col"], thessalonians: ["1th", "2th"],
+      timothy: ["1ti", "2ti"], titus: ["tit"], philemon: ["phile"],
+      hebrews: ["heb"], james: ["ja."], peter: ["1pe", "2pe"], jude: ["jude"],
+      revelation: ["rev"]
     };
 
-    let activeNoteKey = null;
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const YEARS = [2026, 2027, 2028, 2029, 2030, 2031, 2032];
+    const STORAGE_KEY = "bbs_ot_nt_reading_plan_v1";
 
-    // Parse state.startDate safely (defaults to 2027-01-01)
-    function getStartDateObj() {
-      const parts = (state.startDate || DEFAULT_START_DATE).split("-").map(Number);
-      if (parts.length !== 3 || parts.some(isNaN)) {
-        return new Date(2027, 0, 1);
-      }
-      return new Date(parts[0], parts[1] - 1, parts[2]);
+    let store = {
+      selectedYear: 2027,
+      version: "KJV",
+      viewMode: "month", // "month" | "list"
+      selectedMonth: 0,  // 0..11
+      years: {} // { "2027": { progress: { "1": { ot: true, nt: false } }, notes: { "1": "..." } } }
+    };
+
+    let searchQuery = "";
+    let statusFilter = "all";
+    let activeNoteDay = null;
+    let noteTimers = {};
+
+    function ensureYear(year) {
+      const y = String(year);
+      if (!store.years[y]) store.years[y] = { progress: {}, notes: {} };
+      if (!store.years[y].progress) store.years[y].progress = {};
+      if (!store.years[y].notes) store.years[y].notes = {};
+      return store.years[y];
     }
 
-    // Map any (week 1..52, day 1..7) to its exact calendar date & formatted labels
-    function getCalendarDateInfo(week, day) {
-      const start = getStartDateObj();
-      const offsetDays = (week - 1) * 7 + (day - 1);
-      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + offsetDays);
-
-      const dayNum = d.getDate();
-      const monthShort = SHORT_MONTHS[d.getMonth()];
-      const year = d.getFullYear();
-      const weekdayShort = SHORT_WEEKDAYS[d.getDay()];
-      const weekdayLong = LONG_WEEKDAYS[d.getDay()];
-
-      const shortDate = `${dayNum} ${monthShort}`;                 // e.g., "1 Jan", "8 Jan"
-      const fullDate = `${dayNum} ${monthShort} ${year}`;          // e.g., "1 Jan 2027"
-      const weekdayAndDate = `${weekdayShort}, ${dayNum} ${monthShort}`; // e.g., "Fri, 1 Jan"
-      const longLabel = `${weekdayLong}, ${dayNum} ${monthShort} ${year}`; // e.g., "Friday, 1 Jan 2027"
-      const isoDate = `${year}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(dayNum).padStart(2, "0")}`;
-
-      return { dateObj: d, dayNum, monthShort, year, shortDate, fullDate, weekdayAndDate, longLabel, isoDate };
+    function getYearData() {
+      return ensureYear(store.selectedYear);
     }
 
-    // Format a week's date range (Day 1 to Day 7)
-    function getWeekDateRangeLabel(week) {
-      const first = getCalendarDateInfo(week, 1);
-      const last = getCalendarDateInfo(week, 7);
-      if (first.year === last.year) {
-        return `${first.shortDate} – ${last.shortDate} ${last.year}`;
-      }
-      return `${first.fullDate} – ${last.fullDate}`;
+    function getDayProgress(day) {
+      const p = getYearData().progress[String(day)];
+      return { ot: Boolean(p && p.ot), nt: Boolean(p && p.nt) };
     }
 
-    // Load saved state from localStorage (migrates v1 progress while updating default date to 2027-01-01)
-    function loadState() {
+    function isDayComplete(day) {
+      const p = getDayProgress(day);
+      return p.ot && p.nt;
+    }
+
+    function loadStore() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("rr_canonical_bible_plan_v1");
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          const loadedStart = parsed.startDate && !parsed.startDate.startsWith("2026-")
-            ? parsed.startDate
-            : DEFAULT_START_DATE;
-          state = {
-            ...state,
-            ...parsed,
-            startDate: loadedStart,
-            completed: parsed.completed || {},
-            notes: parsed.notes || {}
-          };
+          if (parsed && typeof parsed === "object") {
+            store.selectedYear = YEARS.includes(Number(parsed.selectedYear)) ? Number(parsed.selectedYear) : 2027;
+            store.version = parsed.version || "KJV";
+            store.viewMode = parsed.viewMode === "list" ? "list" : "month";
+            store.selectedMonth = Number.isInteger(parsed.selectedMonth) ? Math.max(0, Math.min(11, parsed.selectedMonth)) : 0;
+            store.years = parsed.years && typeof parsed.years === "object" ? parsed.years : {};
+          }
         }
-      } catch (err) {
-        console.error("Failed to load saved state:", err);
+      } catch (e) {
+        console.warn("Load failed:", e);
       }
+      ensureYear(store.selectedYear);
     }
 
-    // Persist state to localStorage
-    function saveState() {
+    function saveStore() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.error("Failed to save state:", err);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        console.warn("Save failed:", e);
       }
     }
 
-    // Show non-blocking toast message
-    function showToast(message, type = "info") {
-      const container = document.getElementById("toast-container");
-      const toast = document.createElement("div");
-      const bgClass = type === "success"
-        ? "bg-navy-900 border-gold-400 text-parchment-50"
-        : "bg-slate-800 border-slate-600 text-white";
-
-      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 ${bgClass}`;
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold-400"></span><span>${message}</span>`;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove("translate-y-2", "opacity-0");
-      });
-
-      setTimeout(() => {
-        toast.classList.add("translate-y-2", "opacity-0");
-        setTimeout(() => toast.remove(), 300);
-      }, 2600);
+    // Sequential date mapping starting Jan 1 of selectedYear
+    function getDateInfo(year, dayNum) {
+      const d = new Date(year, 0, dayNum);
+      const dayOfMonth = d.getDate();
+      const mIdx = d.getMonth();
+      const mShort = MONTHS[mIdx];
+      const y = d.getFullYear();
+      const wk = WEEKDAYS[d.getDay()];
+      return {
+        date: d,
+        monthIndex: mIdx,
+        dayOfMonth,
+        monthShort: mShort,
+        weekday: wk,
+        // Exact required format: "Day 1 (1 Jan 2027, Fri)"
+        label: `Day ${dayNum} (${dayOfMonth} ${mShort} ${y}, ${wk})`
+      };
     }
 
-    // Build BibleGateway URL for any reading string
-    function getBibleGatewayUrl(passage) {
-      const query = encodeURIComponent(passage);
-      const version = encodeURIComponent(state.version || "ESV");
-      return `https://www.biblegateway.com/passage/?search=${query}&version=${version}`;
-    }
-
-    // Calculate which Week & Day corresponds to today based on state.startDate
-    function getTodaySchedulePosition() {
-      const start = getStartDateObj();
+    function getTodayPosition(year) {
+      const start = new Date(year, 0, 1);
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-      const diffMs = today.getTime() - start.getTime();
-      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      const daysUntilStart = diffDays < 0 ? Math.abs(diffDays) : 0;
-      const isAfterEnd = diffDays > 363;
-
-      // Clamp between day 0 (Week 1 Day 1) and day 363 (Week 52 Day 7)
-      const clampedIndex = Math.max(0, Math.min(363, diffDays));
-      const week = Math.floor(clampedIndex / 7) + 1;
-      const day = (clampedIndex % 7) + 1;
-      return { week, day, dayIndex: clampedIndex, daysUntilStart, isAfterEnd, isWithinPlan: diffDays >= 0 && diffDays <= 363 };
+      const diff = Math.floor((today - start) / 86400000);
+      if (diff < 0) return { day: 1, isBefore: true, isAfter: false, isWithin: false, daysUntil: Math.abs(diff) };
+      if (diff > 364) return { day: 365, isBefore: false, isAfter: true, isWithin: false, daysUntil: 0 };
+      return { day: diff + 1, isBefore: false, isAfter: false, isWithin: true, daysUntil: 0 };
     }
 
-    // Calculate current consecutive reading streak
-    function calculateStreak() {
-      const pos = getTodaySchedulePosition();
+    function bibleGatewayUrl(ref) {
+      return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref)}&version=${encodeURIComponent(store.version)}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function toast(msg) {
+      const wrap = document.getElementById("toast-wrap");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2400);
+    }
+
+    function togglePortion(day, part) {
+      const data = getYearData();
+      const key = String(day);
+      if (!data.progress[key]) data.progress[key] = { ot: false, nt: false };
+      data.progress[key][part] = !data.progress[key][part];
+      if (!data.progress[key].ot && !data.progress[key].nt) delete data.progress[key];
+      saveStore();
+      renderAll();
+    }
+
+    function toggleWholeDay(day) {
+      const data = getYearData();
+      const key = String(day);
+      if (isDayComplete(day)) {
+        delete data.progress[key];
+      } else {
+        data.progress[key] = { ot: true, nt: true };
+      }
+      saveStore();
+      renderAll();
+    }
+
+    function calculateStats() {
+      const year = store.selectedYear;
+      let completedDays = 0;
+      const monthTotals = Array(12).fill(0);
+      const monthDone = Array(12).fill(0);
+
+      for (let d = 1; d <= 365; d++) {
+        const info = getDateInfo(year, d);
+        if (info.monthIndex >= 0 && info.monthIndex <= 11) {
+          monthTotals[info.monthIndex]++;
+          if (isDayComplete(d)) {
+            completedDays++;
+            monthDone[info.monthIndex]++;
+          }
+        }
+      }
+
+      let monthsCompleted = 0;
+      for (let m = 0; m < 12; m++) {
+        if (monthTotals[m] > 0 && monthDone[m] === monthTotals[m]) monthsCompleted++;
+      }
+
+      let weeksCompleted = 0;
+      for (let w = 0; w < 52; w++) {
+        let allDone = true;
+        for (let i = 1; i <= 7; i++) {
+          if (!isDayComplete(w * 7 + i)) { allDone = false; break; }
+        }
+        if (allDone) weeksCompleted++;
+      }
+
+      const pos = getTodayPosition(year);
+      let idx = pos.day;
+      if (!isDayComplete(idx) && idx > 1) idx -= 1;
       let streak = 0;
-
-      // Check backwards from today's schedule position (or latest completed if ahead)
-      let startCheckIdx = pos.dayIndex;
-      const todayKey = `${pos.week}-${pos.day}`;
-      if (!state.completed[todayKey] && startCheckIdx > 0) {
-        startCheckIdx -= 1;
+      for (let d = idx; d >= 1; d--) {
+        if (isDayComplete(d)) streak++;
+        else break;
       }
 
-      for (let i = startCheckIdx; i >= 0; i--) {
-        const w = Math.floor(i / 7) + 1;
-        const d = (i % 7) + 1;
-        if (state.completed[`${w}-${d}`]) {
-          streak++;
-        } else {
-          break;
+      return { completedDays, pct: Math.round((completedDays / 365) * 100), monthsCompleted, weeksCompleted, streak, monthTotals, monthDone };
+    }
+
+    function matchesFilters(dayNum) {
+      const complete = isDayComplete(dayNum);
+      if (statusFilter === "completed" && !complete) return false;
+      if (statusFilter === "incomplete" && complete) return false;
+
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return true;
+
+      const [ot, nt] = PLAN_DATA[dayNum - 1];
+      const info = getDateInfo(store.selectedYear, dayNum);
+      const haystack = `${info.label} ${ot} ${nt}`.toLowerCase();
+      if (haystack.includes(q)) return true;
+
+      for (const [full, aliases] of Object.entries(BOOK_ALIASES)) {
+        if (full.includes(q) || q.includes(full)) {
+          if (aliases.some(a => `${ot} ${nt}`.toLowerCase().includes(a))) return true;
         }
       }
-      return streak;
+      return false;
     }
 
-    // Toggle completion for a single day
-    function toggleDayCompletion(week, day) {
-      const key = `${week}-${day}`;
-      if (state.completed[key]) {
-        delete state.completed[key];
-      } else {
-        state.completed[key] = true;
-      }
-      saveState();
-      renderAll();
-    }
-
-    // Toggle all 7 days of a week
-    function toggleEntireWeek(week) {
-      const allDone = [1, 2, 3, 4, 5, 6, 7].every(d => state.completed[`${week}-${d}`]);
-      for (let d = 1; d <= 7; d++) {
-        const key = `${week}-${d}`;
-        if (allDone) {
-          delete state.completed[key];
-        } else {
-          state.completed[key] = true;
-        }
-      }
-      saveState();
-      renderAll();
-      showToast(allDone ? `Week ${week} marked incomplete` : `Week ${week} completed!`, "success");
-    }
-
-    // Search matcher supporting book names, abbreviations, week numbers, and mapped calendar dates
-    function matchesSearch(weekObj, query) {
-      if (!query) return true;
-      const q = query.toLowerCase().trim();
-
-      if (`week ${weekObj.week}`.includes(q) || `wk ${weekObj.week}`.includes(q) || String(weekObj.week) === q) {
-        return true;
-      }
-
-      // Check week date range
-      if (getWeekDateRangeLabel(weekObj.week).toLowerCase().includes(q)) {
-        return true;
-      }
-
-      // Expand full book names into abbreviations
-      let expandedTerms = [q];
-      for (const [fullName, abbrevs] of Object.entries(BOOK_ALIASES)) {
-        if (fullName.includes(q) || q.includes(fullName)) {
-          expandedTerms = expandedTerms.concat(abbrevs);
-        }
-      }
-
-      return weekObj.days.some((passage, idx) => {
-        const dayNum = idx + 1;
-        const cal = getCalendarDateInfo(weekObj.week, dayNum);
-        const dateStrings = [
-          cal.shortDate.toLowerCase(),
-          cal.fullDate.toLowerCase(),
-          cal.weekdayAndDate.toLowerCase(),
-          `day ${dayNum}`
-        ];
-        if (dateStrings.some(ds => ds.includes(q))) {
-          return true;
-        }
-
-        const pLower = passage.toLowerCase();
-        return expandedTerms.some(term => pLower.includes(term));
-      });
-    }
-
-    // Filter matcher for grid view
-    function matchesFilter(weekObj, filter) {
-      const doneCount = weekObj.days.filter((_, idx) => state.completed[`${weekObj.week}-${idx + 1}`]).length;
-      if (filter === "completed") return doneCount === 7;
-      if (filter === "in-progress") return doneCount > 0 && doneCount < 7;
-      if (filter === "not-started") return doneCount === 0;
-      if (filter === "ot") return weekObj.week <= 40;
-      if (filter === "nt") return weekObj.week >= 40;
-      return true;
-    }
-
-    // Update Dashboard & Spotlight UI
     function renderDashboard() {
-      const totalDays = 364;
-      const completedCount = Object.keys(state.completed).filter(k => state.completed[k]).length;
-      const pct = Math.round((completedCount / totalDays) * 100);
+      const year = store.selectedYear;
+      const stats = calculateStats();
+      document.getElementById("progress-title").textContent = `${year} Progress`;
+      document.getElementById("days-completed-text").textContent = `${stats.completedDays} / 365 days completed`;
+      document.getElementById("progress-pct").textContent = `${stats.pct}%`;
+      document.getElementById("progress-fill").style.width = `${stats.pct}%`;
+      document.getElementById("streak-text").textContent = `${stats.streak} ${stats.streak === 1 ? "Day" : "Days"}`;
+      document.getElementById("months-done-text").textContent = `${stats.monthsCompleted} / 12`;
+      document.getElementById("weeks-done-text").textContent = `${stats.weeksCompleted} / 52`;
 
-      let completedWeeks = 0;
-      for (let w = 1; w <= 52; w++) {
-        if ([1, 2, 3, 4, 5, 6, 7].every(d => state.completed[`${w}-${d}`])) {
-          completedWeeks++;
+      const pos = getTodayPosition(year);
+      const [ot, nt] = PLAN_DATA[pos.day - 1];
+      const info = getDateInfo(year, pos.day);
+      const complete = isDayComplete(pos.day);
+
+      document.getElementById("spotlight-year-pill").textContent = `Year ${year}`;
+      if (pos.isBefore) {
+        const w = pos.daysUntil === 1 ? "day" : "days";
+        document.getElementById("spotlight-badge").textContent = `Starts in ${pos.daysUntil} ${w}`;
+      } else if (pos.isAfter) {
+        document.getElementById("spotlight-badge").textContent = `${year} Plan Finished`;
+      } else {
+        document.getElementById("spotlight-badge").textContent = "Today's Reading";
+      }
+
+      document.getElementById("spotlight-meta").textContent = info.label;
+      document.getElementById("spotlight-ot").textContent = ot;
+      document.getElementById("spotlight-nt").textContent = nt;
+      document.getElementById("btn-read-ot").href = bibleGatewayUrl(ot);
+      document.getElementById("btn-read-nt").href = bibleGatewayUrl(nt);
+
+      const toggleBtn = document.getElementById("btn-toggle-spotlight");
+      toggleBtn.className = complete ? "btn btn-success" : "btn btn-primary";
+      toggleBtn.textContent = complete ? "Day Completed ✓" : "Mark Day Complete";
+    }
+
+    function renderMonthView() {
+      const year = store.selectedYear;
+      const m = store.selectedMonth;
+      const stats = calculateStats();
+      const pos = getTodayPosition(year);
+      const data = getYearData();
+
+      const sel = document.getElementById("month-select");
+      sel.innerHTML = MONTHS_FULL.map((name, idx) =>
+        `<option value="${idx}" ${idx === m ? "selected" : ""}>${name} ${year} (${stats.monthDone[idx]}/${stats.monthTotals[idx]})</option>`
+      ).join("");
+
+      document.getElementById("btn-prev-month").disabled = m <= 0;
+      document.getElementById("btn-next-month").disabled = m >= 11;
+      document.getElementById("month-progress-badge").textContent = `${stats.monthDone[m]} / ${stats.monthTotals[m]} Done`;
+
+      const days = [];
+      for (let d = 1; d <= 365; d++) {
+        const info = getDateInfo(year, d);
+        if (info.monthIndex === m && matchesFilters(d)) {
+          days.push({ d, info });
         }
       }
 
-      const notesCount = Object.values(state.notes).filter(n => n && n.trim().length > 0).length;
-      const streak = calculateStreak();
-
-      document.getElementById("progress-percent").textContent = `${pct}%`;
-      document.getElementById("days-completed-text").textContent = `${completedCount} / ${totalDays} Days Completed`;
-      document.getElementById("progress-bar-fill").style.width = `${pct}%`;
-      document.getElementById("weeks-completed-text").textContent = `${completedWeeks} / 52`;
-      document.getElementById("streak-text").textContent = `${streak} ${streak === 1 ? "Day" : "Days"}`;
-      document.getElementById("notes-count-text").textContent = `${notesCount} Saved`;
-
-      // Today's Spotlight
-      const pos = getTodaySchedulePosition();
-      const weekObj = READING_PLAN[pos.week - 1];
-      const passage = weekObj.days[pos.day - 1];
-      const todayKey = `${pos.week}-${pos.day}`;
-      const isTodayDone = Boolean(state.completed[todayKey]);
-      const calInfo = getCalendarDateInfo(pos.week, pos.day);
-
-      if (pos.daysUntilStart > 0) {
-        const dayWord = pos.daysUntilStart === 1 ? "day" : "days";
-        document.getElementById("today-location-label").textContent =
-          `Starts ${calInfo.weekdayAndDate} ${calInfo.year} (${pos.daysUntilStart} ${dayWord} away) • Week 1, Day 1`;
-      } else {
-        document.getElementById("today-location-label").textContent =
-          `Week ${pos.week} • Day ${pos.day} (${calInfo.weekdayAndDate} ${calInfo.year})`;
-      }
-      document.getElementById("today-passage-title").textContent = passage;
-
-      // Testament badge (Matt 1-4 starts on Week 40 Day 2)
-      const isNT = pos.week > 40 || (pos.week === 40 && pos.day >= 2);
-      document.getElementById("today-testament-badge").textContent = isNT ? "New Testament" : "Old Testament";
-
-      const toggleBtn = document.getElementById("btn-toggle-today");
-      const toggleLabel = document.getElementById("btn-toggle-today-label");
-      if (isTodayDone) {
-        toggleBtn.className = "flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-semibold text-sm transition shadow-sm flex items-center justify-center gap-2";
-        toggleLabel.textContent = "Completed!";
-      } else {
-        toggleBtn.className = "flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm transition shadow-sm flex items-center justify-center gap-2";
-        toggleLabel.textContent = pos.daysUntilStart > 0 ? "Mark Day 1 Complete" : "Mark Today Complete";
-      }
-
-      document.getElementById("btn-read-today").href = getBibleGatewayUrl(passage);
-    }
-
-    // Render View 1: Weekly Grid View
-    function renderGridView() {
-      const grid = document.getElementById("weeks-grid");
-      const emptyState = document.getElementById("empty-search-state");
-      const pos = getTodaySchedulePosition();
-
-      const filteredWeeks = READING_PLAN.filter(
-        w => matchesFilter(w, state.activeFilter) && matchesSearch(w, state.searchQuery)
-      );
-
-      if (filteredWeeks.length === 0) {
-        grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
+      const container = document.getElementById("month-days-list");
+      const empty = document.getElementById("month-empty");
+      if (days.length === 0) {
+        container.innerHTML = "";
+        empty.classList.remove("hidden");
         return;
       }
 
-      emptyState.classList.add("hidden");
-      grid.innerHTML = filteredWeeks.map(weekObj => {
-        const w = weekObj.week;
-        const doneCount = weekObj.days.filter((_, i) => state.completed[`${w}-${i + 1}`]).length;
-        const isWeekComplete = doneCount === 7;
-        const isCurrentWeek = pos.week === w;
-        const weekRangeLabel = getWeekDateRangeLabel(w);
-
-        const cardBorder = isWeekComplete
-          ? "border-emerald-500/50 bg-emerald-50/30"
-          : isCurrentWeek
-            ? "border-gold-500 ring-2 ring-gold-400/25 bg-parchment-50"
-            : "border-parchment-300 bg-parchment-50";
-
-        const daysHtml = weekObj.days.map((passage, idx) => {
-          const d = idx + 1;
-          const key = `${w}-${d}`;
-          const isDone = Boolean(state.completed[key]);
-          const hasNote = Boolean(state.notes[key] && state.notes[key].trim().length > 0);
-          const isToday = pos.isWithinPlan && pos.week === w && pos.day === d;
-          const cal = getCalendarDateInfo(w, d);
-
-          const rowStyle = isDone
-            ? "bg-emerald-50/90 border-emerald-200/90 text-slate-500"
-            : isToday
-              ? "bg-gold-400/15 border-gold-500/60 text-navy-900 font-medium"
-              : "bg-white border-parchment-200 hover:border-parchment-300 text-slate-800";
-
-          return `
-            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs sm:text-sm transition ${rowStyle}">
-              <button
-                type="button"
-                onclick="toggleDayCompletion(${w}, ${d})"
-                class="flex items-center gap-2.5 flex-1 text-left min-w-0 group"
-              >
-                <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition ${
-                  isDone
-                    ? "bg-emerald-600 border-emerald-600 text-white"
-                    : "border-slate-300 group-hover:border-navy-900 bg-parchment-50"
-                }">
-                  ${isDone ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ""}
-                </span>
-                <span class="text-[11px] font-semibold uppercase tracking-wide shrink-0 ${isDone ? "text-emerald-700/70" : "text-slate-500"}">
-                  D${d} &bull; ${cal.shortDate}
-                </span>
-                <span class="truncate font-medium ${isDone ? "line-through text-slate-400" : "text-navy-900"}">
-                  ${passage}
-                </span>
-                ${isToday ? `<span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-gold-500 text-navy-950 shrink-0">Today</span>` : ""}
-              </button>
-
-              <div class="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onclick="openNoteModal(${w}, ${d})"
-                  title="${hasNote ? "Edit Reflection Note" : "Add Reflection Note"}"
-                  class="p-1.5 rounded-lg transition ${
-                    hasNote
-                      ? "text-gold-600 bg-gold-400/20 hover:bg-gold-400/30"
-                      : "text-slate-400 hover:text-navy-900 hover:bg-parchment-100"
-                  }"
-                >
-                  <svg class="w-3.5 h-3.5" fill="${hasNote ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                  </svg>
-                </button>
-                <a
-                  href="${getBibleGatewayUrl(passage)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Read ${passage} on BibleGateway"
-                  class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-parchment-100 transition"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          `;
-        }).join("");
+      empty.classList.add("hidden");
+      container.innerHTML = days.map(({ d, info }) => {
+        const [ot, nt] = PLAN_DATA[d - 1];
+        const p = getDayProgress(d);
+        const done = p.ot && p.nt;
+        const isToday = pos.isWithin && pos.day === d;
+        const note = data.notes[String(d)] || "";
 
         return `
-          <article id="week-card-${w}" class="rounded-2xl p-4 sm:p-5 border shadow-xs flex flex-col justify-between gap-3.5 transition ${cardBorder}">
-            <div class="flex items-center justify-between gap-2 pb-2 border-b border-parchment-200">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="font-serif text-xl font-bold text-navy-900">Week ${w}</h3>
-                  ${isCurrentWeek ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-navy-900 text-gold-400">${pos.daysUntilStart > 0 ? "Starts Here" : "Current"}</span>` : ""}
-                </div>
-                <p class="text-[11px] font-medium text-slate-500 mt-0.5">
-                  ${weekRangeLabel} &bull; ${weekObj.days[0]} – ${weekObj.days[6]}
-                </p>
+          <article class="day-card ${done ? "done" : ""} ${isToday ? "today" : ""}">
+            <div class="day-card-header">
+              <div class="day-title">
+                <span>${info.label}</span>
+                ${isToday ? `<span class="badge">Today</span>` : ""}
               </div>
-
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${
-                  isWeekComplete ? "bg-emerald-100 text-emerald-800" : "bg-parchment-200 text-slate-700"
-                }">
-                  ${doneCount}/7
-                </span>
-                <button
-                  type="button"
-                  onclick="toggleEntireWeek(${w})"
-                  title="${isWeekComplete ? "Uncheck All Days in Week" : "Mark Entire Week Complete"}"
-                  class="p-1.5 rounded-lg border transition ${
-                    isWeekComplete
-                      ? "bg-emerald-600 border-emerald-600 text-white"
-                      : "bg-white border-parchment-300 text-slate-500 hover:text-navy-900 hover:border-navy-900"
-                  }"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
+              <button type="button" class="btn btn-sm ${done ? "btn-success" : "btn-outline"}" onclick="toggleWholeDay(${d})">
+                ${done ? "Completed ✓" : "Complete Day"}
+              </button>
+            </div>
+            <div class="portions">
+              <div class="portion-row ${p.ot ? "done" : ""}">
+                <button type="button" class="portion-check" onclick="togglePortion(${d}, 'ot')">
+                  <span class="checkbox-ui">${p.ot ? "✓" : ""}</span>
+                  <span class="portion-text">
+                    <span class="portion-label">Old Testament</span>
+                    <span class="portion-ref">${ot}</span>
+                  </span>
                 </button>
+                <a class="bg-link" href="${bibleGatewayUrl(ot)}" target="_blank" rel="noopener noreferrer">Read ↗</a>
+              </div>
+              <div class="portion-row ${p.nt ? "done" : ""}">
+                <button type="button" class="portion-check" onclick="togglePortion(${d}, 'nt')">
+                  <span class="checkbox-ui">${p.nt ? "✓" : ""}</span>
+                  <span class="portion-text">
+                    <span class="portion-label">New Testament</span>
+                    <span class="portion-ref">${nt}</span>
+                  </span>
+                </button>
+                <a class="bg-link" href="${bibleGatewayUrl(nt)}" target="_blank" rel="noopener noreferrer">Read ↗</a>
               </div>
             </div>
-
-            <div class="space-y-1.5">
-              ${daysHtml}
+            <div class="note-box">
+              <label for="note-${d}">
+                <span>Reflection Note</span>
+                <span class="saved-hint" id="saved-${d}">Saved</span>
+              </label>
+              <textarea id="note-${d}" placeholder="Notes for ${ot}; ${nt}..." oninput="saveInlineNote(${d}, this.value)">${escapeHtml(note)}</textarea>
             </div>
           </article>
         `;
       }).join("");
     }
 
-    // Render View 2: Focused Week View
-    function renderFocusedView() {
-      const weekObj = READING_PLAN[state.focusedWeek - 1];
-      const w = weekObj.week;
-      const doneCount = weekObj.days.filter((_, idx) => state.completed[`${w}-${idx + 1}`]).length;
-      const isWeekComplete = doneCount === 7;
-      const pos = getTodaySchedulePosition();
+    function saveInlineNote(day, val) {
+      const data = getYearData();
+      if (val.trim()) data.notes[String(day)] = val;
+      else delete data.notes[String(day)];
+      saveStore();
 
-      // Sync dropdown
-      const select = document.getElementById("focused-week-select");
-      if (select.options.length === 0) {
-        READING_PLAN.forEach(item => {
-          const opt = document.createElement("option");
-          opt.value = item.week;
-          opt.textContent = `Week ${item.week} (${getWeekDateRangeLabel(item.week)})`;
-          select.appendChild(opt);
-        });
-      } else {
-        READING_PLAN.forEach((item, idx) => {
-          select.options[idx].textContent = `Week ${item.week} (${getWeekDateRangeLabel(item.week)})`;
-        });
-      }
-      select.value = w;
-
-      document.getElementById("focused-week-badge").textContent = `${doneCount}/7 Done`;
-      document.getElementById("focused-week-range").textContent = `${getWeekDateRangeLabel(w)} • ${weekObj.days[0]} through ${weekObj.days[6]}`;
-      document.getElementById("prev-week-btn").disabled = w <= 1;
-      document.getElementById("next-week-btn").disabled = w >= 52;
-      document.getElementById("focused-mark-week-label").textContent = isWeekComplete ? "Unmark Week" : "Complete Entire Week";
-
-      const list = document.getElementById("focused-days-list");
-      list.innerHTML = weekObj.days.map((passage, idx) => {
-        const d = idx + 1;
-        const key = `${w}-${d}`;
-        const isDone = Boolean(state.completed[key]);
-        const noteText = state.notes[key] || "";
-        const isToday = pos.isWithinPlan && pos.week === w && pos.day === d;
-        const cal = getCalendarDateInfo(w, d);
-
-        return `
-          <div class="rounded-2xl p-5 border shadow-xs transition flex flex-col justify-between gap-4 ${
-            isDone
-              ? "bg-emerald-50/40 border-emerald-300"
-              : isToday
-                ? "bg-parchment-50 border-gold-500 ring-2 ring-gold-400/20"
-                : "bg-parchment-50 border-parchment-300"
-          }">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Day ${d}</span>
-                  <span class="text-xs font-semibold text-slate-600 bg-parchment-200/80 px-2 py-0.5 rounded-md">${cal.longLabel}</span>
-                  ${isToday ? `<span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-navy-900 text-gold-400">Today's Reading</span>` : ""}
-                </div>
-                <h4 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1 ${isDone ? "line-through text-slate-400" : ""}">
-                  ${passage}
-                </h4>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <a
-                  href="${getBibleGatewayUrl(passage)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-3 py-2 rounded-xl bg-white hover:bg-parchment-100 border border-parchment-300 text-navy-900 text-xs font-semibold transition flex items-center gap-1.5"
-                >
-                  <span>Read (${state.version})</span>
-                  <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-
-                <button
-                  type="button"
-                  onclick="toggleDayCompletion(${w}, ${d})"
-                  class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
-                    isDone
-                      ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                      : "bg-navy-900 text-white hover:bg-navy-850"
-                  }"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>${isDone ? "Done" : "Complete"}</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Inline Reflection Box -->
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between">
-                <label class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  Daily Reflection / Notes
-                </label>
-                <span id="inline-saved-badge-${w}-${d}" class="text-[11px] text-emerald-700 font-medium opacity-0 transition-opacity">
-                  Saved
-                </span>
-              </div>
-              <textarea
-                rows="2"
-                placeholder="Jot down thoughts, prayers, or key verses for ${passage} (${cal.shortDate})..."
-                oninput="handleInlineNoteInput(${w}, ${d}, this.value)"
-                class="w-full rounded-xl bg-white border border-parchment-300 p-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-navy-900 transition"
-              >${noteText}</textarea>
-            </div>
-          </div>
-        `;
-      }).join("");
+      clearTimeout(noteTimers[day]);
+      noteTimers[day] = setTimeout(() => {
+        const el = document.getElementById(`saved-${day}`);
+        if (el) {
+          el.classList.add("show");
+          setTimeout(() => el.classList.remove("show"), 1100);
+        }
+      }, 300);
     }
 
-    // Auto-save inline reflection in Focused View
-    let inlineSaveTimers = {};
-    function handleInlineNoteInput(week, day, value) {
-      const key = `${week}-${day}`;
-      if (value.trim().length > 0) {
-        state.notes[key] = value;
-      } else {
-        delete state.notes[key];
+    function renderListView() {
+      const year = store.selectedYear;
+      const pos = getTodayPosition(year);
+      const data = getYearData();
+      const rows = [];
+
+      for (let d = 1; d <= 365; d++) {
+        if (!matchesFilters(d)) continue;
+        const info = getDateInfo(year, d);
+        const [ot, nt] = PLAN_DATA[d - 1];
+        const p = getDayProgress(d);
+        const done = p.ot && p.nt;
+        const isToday = pos.isWithin && pos.day === d;
+        const hasNote = Boolean(data.notes[String(d)] && data.notes[String(d)].trim());
+
+        rows.push(`
+          <tr class="${done ? "done" : ""} ${isToday ? "today" : ""}">
+            <td>
+              <strong>${info.label}</strong>
+              ${isToday ? `<span class="badge" style="margin-left:4px;">Today</span>` : ""}
+            </td>
+            <td>
+              <button type="button" class="mini-check ${p.ot ? "done" : ""}" onclick="togglePortion(${d}, 'ot')">
+                <span class="mini-box">${p.ot ? "✓" : ""}</span>
+                <span>${ot}</span>
+              </button>
+              <a href="${bibleGatewayUrl(ot)}" target="_blank" rel="noopener noreferrer" style="margin-left:6px;font-size:0.75rem;color:var(--indigo-700);text-decoration:none;">↗</a>
+            </td>
+            <td>
+              <button type="button" class="mini-check ${p.nt ? "done" : ""}" onclick="togglePortion(${d}, 'nt')">
+                <span class="mini-box">${p.nt ? "✓" : ""}</span>
+                <span>${nt}</span>
+              </button>
+              <a href="${bibleGatewayUrl(nt)}" target="_blank" rel="noopener noreferrer" style="margin-left:6px;font-size:0.75rem;color:var(--indigo-700);text-decoration:none;">↗</a>
+            </td>
+            <td>
+              <button type="button" class="btn btn-sm ${done ? "btn-success" : "btn-outline"}" onclick="toggleWholeDay(${d})">
+                ${done ? "Done ✓" : "Complete"}
+              </button>
+            </td>
+            <td>
+              <button type="button" class="btn btn-sm ${hasNote ? "btn-primary" : "btn-outline"}" onclick="openNoteModal(${d})">
+                ${hasNote ? "Edit Note" : "Note"}
+              </button>
+            </td>
+          </tr>
+        `);
       }
-      saveState();
+
+      const tbody = document.getElementById("list-tbody");
+      const empty = document.getElementById("list-empty");
+      if (rows.length === 0) {
+        tbody.innerHTML = "";
+        empty.classList.remove("hidden");
+      } else {
+        empty.classList.add("hidden");
+        tbody.innerHTML = rows.join("");
+      }
+    }
+
+    function renderAll() {
+      document.getElementById("year-select").value = String(store.selectedYear);
+      document.getElementById("version-select").value = store.version;
+      document.getElementById("status-filter").value = statusFilter;
       renderDashboard();
 
-      clearTimeout(inlineSaveTimers[key]);
-      inlineSaveTimers[key] = setTimeout(() => {
-        const badge = document.getElementById(`inline-saved-badge-${week}-${day}`);
-        if (badge) {
-          badge.classList.remove("opacity-0");
-          setTimeout(() => badge.classList.add("opacity-0"), 1500);
-        }
-      }, 350);
+      const monthView = document.getElementById("month-view");
+      const listView = document.getElementById("list-view");
+      const tabMonth = document.getElementById("tab-month");
+      const tabList = document.getElementById("tab-list");
+
+      if (store.viewMode === "month") {
+        monthView.classList.remove("hidden");
+        listView.classList.add("hidden");
+        tabMonth.classList.add("active");
+        tabList.classList.remove("active");
+        tabMonth.setAttribute("aria-selected", "true");
+        tabList.setAttribute("aria-selected", "false");
+        renderMonthView();
+      } else {
+        monthView.classList.add("hidden");
+        listView.classList.remove("hidden");
+        tabMonth.classList.remove("active");
+        tabList.classList.add("active");
+        tabMonth.setAttribute("aria-selected", "false");
+        tabList.setAttribute("aria-selected", "true");
+        renderListView();
+      }
     }
 
-    // Modal Note Handling
-    function openNoteModal(week, day) {
-      activeNoteKey = `${week}-${day}`;
-      const passage = READING_PLAN[week - 1].days[day - 1];
-      const cal = getCalendarDateInfo(week, day);
-      document.getElementById("note-modal-subtitle").textContent = `Week ${week} • Day ${day} (${cal.longLabel})`;
-      document.getElementById("note-modal-title").textContent = passage;
-      document.getElementById("note-textarea").value = state.notes[activeNoteKey] || "";
-      document.getElementById("note-modal").classList.remove("hidden");
-      document.getElementById("note-textarea").focus();
+    function openNoteModal(day) {
+      activeNoteDay = day;
+      const info = getDateInfo(store.selectedYear, day);
+      const [ot, nt] = PLAN_DATA[day - 1];
+      document.getElementById("note-modal-sub").textContent = info.label;
+      document.getElementById("note-modal-title").textContent = `${ot}; ${nt}`;
+      document.getElementById("note-modal-textarea").value = getYearData().notes[String(day)] || "";
+      document.getElementById("note-modal").classList.add("open");
     }
 
     function closeNoteModal() {
-      document.getElementById("note-modal").classList.add("hidden");
-      activeNoteKey = null;
+      document.getElementById("note-modal").classList.remove("open");
+      activeNoteDay = null;
     }
 
-    // Render entire UI based on active view mode
-    function renderAll() {
-      renderDashboard();
+    function initEvents() {
+      document.getElementById("year-select").addEventListener("change", (e) => {
+        store.selectedYear = Number(e.target.value);
+        ensureYear(store.selectedYear);
+        const pos = getTodayPosition(store.selectedYear);
+        store.selectedMonth = pos.isWithin ? getDateInfo(store.selectedYear, pos.day).monthIndex : 0;
+        saveStore();
+        renderAll();
+        toast(`Switched to ${store.selectedYear}`);
+      });
 
-      const gridContainer = document.getElementById("grid-view-container");
-      const focusedContainer = document.getElementById("focused-view-container");
-      const filterBar = document.getElementById("filter-pills-bar");
-      const gridBtn = document.getElementById("view-grid-btn");
-      const focusedBtn = document.getElementById("view-focused-btn");
+      document.getElementById("version-select").addEventListener("change", (e) => {
+        store.version = e.target.value;
+        saveStore();
+        renderAll();
+        toast(`Bible version: ${store.version}`);
+      });
 
-      if (state.viewMode === "grid") {
-        gridContainer.classList.remove("hidden");
-        focusedContainer.classList.add("hidden");
-        filterBar.classList.remove("hidden");
+      document.getElementById("btn-toggle-spotlight").addEventListener("click", () => {
+        const pos = getTodayPosition(store.selectedYear);
+        toggleWholeDay(pos.day);
+      });
 
-        gridBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm flex items-center gap-2";
-        focusedBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:text-navy-900 flex items-center gap-2";
-        renderGridView();
-      } else {
-        gridContainer.classList.add("hidden");
-        focusedContainer.classList.remove("hidden");
-        filterBar.classList.add("hidden");
+      document.getElementById("tab-month").addEventListener("click", () => {
+        store.viewMode = "month";
+        saveStore();
+        renderAll();
+      });
 
-        focusedBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-navy-900 text-white shadow-sm flex items-center gap-2";
-        gridBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-700 hover:text-navy-900 flex items-center gap-2";
-        renderFocusedView();
-      }
-    }
+      document.getElementById("tab-list").addEventListener("click", () => {
+        store.viewMode = "list";
+        saveStore();
+        renderAll();
+      });
 
-    // Initialize Event Listeners
-    function initEventListeners() {
-      // Start Date Picker
-      const startDateInput = document.getElementById("start-date-input");
-      startDateInput.value = state.startDate;
-      startDateInput.addEventListener("change", (e) => {
-        if (e.target.value) {
-          state.startDate = e.target.value;
-          const pos = getTodaySchedulePosition();
-          state.focusedWeek = pos.week;
-          saveState();
-          renderAll();
-          showToast("Plan start date & calendar mapping updated", "success");
+      document.getElementById("month-select").addEventListener("change", (e) => {
+        store.selectedMonth = Number(e.target.value);
+        saveStore();
+        renderMonthView();
+      });
+
+      document.getElementById("btn-prev-month").addEventListener("click", () => {
+        if (store.selectedMonth > 0) {
+          store.selectedMonth--;
+          saveStore();
+          renderMonthView();
         }
       });
 
-      // Quick Reset Start Date to 1 Jan 2027
-      document.getElementById("btn-reset-start-2027").addEventListener("click", () => {
-        state.startDate = DEFAULT_START_DATE;
-        startDateInput.value = DEFAULT_START_DATE;
-        const pos = getTodaySchedulePosition();
-        state.focusedWeek = pos.week;
-        saveState();
-        renderAll();
-        showToast("Plan start date set to 1 Jan 2027", "success");
-      });
-
-      // Bible Version Selector
-      const versionSelect = document.getElementById("version-select");
-      versionSelect.value = state.version;
-      versionSelect.addEventListener("change", (e) => {
-        state.version = e.target.value;
-        saveState();
-        renderAll();
-        showToast(`Bible version set to ${state.version}`);
-      });
-
-      // Today Spotlight Toggle Complete
-      document.getElementById("btn-toggle-today").addEventListener("click", () => {
-        const pos = getTodaySchedulePosition();
-        toggleDayCompletion(pos.week, pos.day);
-      });
-
-      // Jump to Current Week
-      document.getElementById("btn-jump-current-week").addEventListener("click", () => {
-        const pos = getTodaySchedulePosition();
-        if (state.viewMode === "focused") {
-          state.focusedWeek = pos.week;
-          saveState();
-          renderFocusedView();
-        } else {
-          state.activeFilter = "all";
-          state.searchQuery = "";
-          document.getElementById("search-input").value = "";
-          document.getElementById("clear-search-btn").classList.add("hidden");
-          updateFilterPillStyles();
-          renderGridView();
-          const card = document.getElementById(`week-card-${pos.week}`);
-          if (card) {
-            card.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
+      document.getElementById("btn-next-month").addEventListener("click", () => {
+        if (store.selectedMonth < 11) {
+          store.selectedMonth++;
+          saveStore();
+          renderMonthView();
         }
       });
 
-      // View Switcher Buttons
-      document.getElementById("view-grid-btn").addEventListener("click", () => {
-        state.viewMode = "grid";
-        saveState();
-        renderAll();
-      });
-
-      document.getElementById("view-focused-btn").addEventListener("click", () => {
-        state.viewMode = "focused";
-        saveState();
-        renderAll();
-      });
-
-      // Search Input
       const searchInput = document.getElementById("search-input");
-      const clearSearchBtn = document.getElementById("clear-search-btn");
+      const searchClear = document.getElementById("search-clear");
       searchInput.addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
-        if (state.viewMode !== "grid") {
-          state.viewMode = "grid";
+        searchQuery = e.target.value;
+        searchClear.classList.toggle("visible", searchQuery.length > 0);
+        if (searchQuery.trim().length > 0 && store.viewMode === "month") {
+          store.viewMode = "list";
         }
         renderAll();
       });
 
-      clearSearchBtn.addEventListener("click", () => {
-        state.searchQuery = "";
+      searchClear.addEventListener("click", () => {
+        searchQuery = "";
         searchInput.value = "";
-        clearSearchBtn.classList.add("hidden");
+        searchClear.classList.remove("visible");
         renderAll();
       });
 
-      document.getElementById("reset-filters-btn").addEventListener("click", () => {
-        state.searchQuery = "";
-        state.activeFilter = "all";
-        searchInput.value = "";
-        clearSearchBtn.classList.add("hidden");
-        updateFilterPillStyles();
+      document.getElementById("status-filter").addEventListener("change", (e) => {
+        statusFilter = e.target.value;
         renderAll();
       });
 
-      // Filter Pills
-      document.querySelectorAll(".filter-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.activeFilter = btn.dataset.filter;
-          updateFilterPillStyles();
-          renderGridView();
-        });
-      });
-
-      // Focused Week Navigation
-      document.getElementById("focused-week-select").addEventListener("change", (e) => {
-        state.focusedWeek = Number(e.target.value);
-        saveState();
-        renderFocusedView();
-      });
-
-      document.getElementById("prev-week-btn").addEventListener("click", () => {
-        if (state.focusedWeek > 1) {
-          state.focusedWeek--;
-          saveState();
-          renderFocusedView();
-        }
-      });
-
-      document.getElementById("next-week-btn").addEventListener("click", () => {
-        if (state.focusedWeek < 52) {
-          state.focusedWeek++;
-          saveState();
-          renderFocusedView();
-        }
-      });
-
-      document.getElementById("focused-mark-week-btn").addEventListener("click", () => {
-        toggleEntireWeek(state.focusedWeek);
-      });
-
-      // Note Modal Controls
+      // Note Modal
       document.getElementById("close-note-modal").addEventListener("click", closeNoteModal);
       document.getElementById("cancel-note-btn").addEventListener("click", closeNoteModal);
       document.getElementById("save-note-btn").addEventListener("click", () => {
-        if (!activeNoteKey) return;
-        const val = document.getElementById("note-textarea").value;
-        if (val.trim().length > 0) {
-          state.notes[activeNoteKey] = val;
-        } else {
-          delete state.notes[activeNoteKey];
-        }
-        saveState();
+        if (!activeNoteDay) return;
+        const val = document.getElementById("note-modal-textarea").value;
+        const data = getYearData();
+        if (val.trim()) data.notes[String(activeNoteDay)] = val;
+        else delete data.notes[String(activeNoteDay)];
+        saveStore();
         closeNoteModal();
         renderAll();
-        showToast("Reflection saved", "success");
+        toast("Note saved");
       });
-
       document.getElementById("delete-note-btn").addEventListener("click", () => {
-        if (!activeNoteKey) return;
-        delete state.notes[activeNoteKey];
-        document.getElementById("note-textarea").value = "";
-        saveState();
+        if (!activeNoteDay) return;
+        delete getYearData().notes[String(activeNoteDay)];
+        saveStore();
         closeNoteModal();
         renderAll();
-        showToast("Reflection cleared");
+        toast("Note deleted");
       });
 
-      // Settings / Data Modal Controls
-      const settingsModal = document.getElementById("settings-modal");
-      document.getElementById("btn-settings-modal").addEventListener("click", () => {
-        document.getElementById("reset-confirm-wrapper").classList.remove("hidden");
-        document.getElementById("reset-confirm-actions").classList.add("hidden");
-        settingsModal.classList.remove("hidden");
+      // Backup / Reset Modal
+      const dataModal = document.getElementById("data-modal");
+      document.getElementById("btn-open-data").addEventListener("click", () => {
+        document.getElementById("data-modal-year-label").textContent = `Year ${store.selectedYear}`;
+        document.getElementById("reset-desc").textContent = `Clear all checkmarks and notes for ${store.selectedYear} only.`;
+        document.getElementById("reset-step-1").classList.remove("hidden");
+        document.getElementById("reset-step-2").classList.add("hidden");
+        dataModal.classList.add("open");
       });
+      document.getElementById("close-data-modal").addEventListener("click", () => dataModal.classList.remove("open"));
 
-      document.getElementById("close-settings-modal").addEventListener("click", () => {
-        settingsModal.classList.add("hidden");
-      });
-
-      // Export JSON
-      document.getElementById("export-json-btn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `bible-reading-plan-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `berean-bible-plan-backup-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast("Backup JSON downloaded", "success");
+        toast("Backup JSON downloaded");
       });
 
-      // Import JSON
       document.getElementById("import-json-input").addEventListener("change", (e) => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = (evt) => {
           try {
-            const imported = JSON.parse(evt.target.result);
-            if (imported && typeof imported === "object") {
-              state = {
-                ...state,
-                completed: imported.completed || {},
-                notes: imported.notes || {},
-                startDate: imported.startDate || state.startDate,
-                version: imported.version || state.version
-              };
-              document.getElementById("start-date-input").value = state.startDate;
-              document.getElementById("version-select").value = state.version;
-              saveState();
+            const parsed = JSON.parse(evt.target.result);
+            if (parsed && parsed.years && typeof parsed.years === "object") {
+              store = { ...store, ...parsed };
+              ensureYear(store.selectedYear);
+              saveStore();
               renderAll();
-              settingsModal.classList.add("hidden");
-              showToast("Progress successfully restored!", "success");
+              dataModal.classList.remove("open");
+              toast("Backup restored!");
+            } else {
+              toast("Invalid backup file");
             }
-          } catch (err) {
-            showToast("Invalid backup file format");
+          } catch {
+            toast("Could not read JSON file");
           }
         };
         reader.readAsText(file);
         e.target.value = "";
       });
 
-      // Reset Confirmation Flow (Inline, no window.confirm)
-      document.getElementById("reset-progress-btn").addEventListener("click", () => {
-        document.getElementById("reset-confirm-wrapper").classList.add("hidden");
-        document.getElementById("reset-confirm-actions").classList.remove("hidden");
+      document.getElementById("btn-reset-prompt").addEventListener("click", () => {
+        document.getElementById("reset-step-1").classList.add("hidden");
+        document.getElementById("reset-step-2").classList.remove("hidden");
       });
-
-      document.getElementById("confirm-reset-no").addEventListener("click", () => {
-        document.getElementById("reset-confirm-wrapper").classList.remove("hidden");
-        document.getElementById("reset-confirm-actions").classList.add("hidden");
+      document.getElementById("btn-reset-cancel").addEventListener("click", () => {
+        document.getElementById("reset-step-1").classList.remove("hidden");
+        document.getElementById("reset-step-2").classList.add("hidden");
       });
-
-      document.getElementById("confirm-reset-yes").addEventListener("click", () => {
-        state.completed = {};
-        state.notes = {};
-        state.startDate = DEFAULT_START_DATE;
-        document.getElementById("start-date-input").value = DEFAULT_START_DATE;
-        saveState();
+      document.getElementById("btn-reset-confirm").addEventListener("click", () => {
+        store.years[String(store.selectedYear)] = { progress: {}, notes: {} };
+        saveStore();
         renderAll();
-        settingsModal.classList.add("hidden");
-        showToast("All progress and notes have been reset");
+        dataModal.classList.remove("open");
+        toast(`Reset ${store.selectedYear} progress`);
       });
 
-      // Close modals on backdrop click or Escape key
-      [document.getElementById("note-modal"), settingsModal].forEach(modal => {
-        modal.addEventListener("click", (e) => {
-          if (e.target === modal) modal.classList.add("hidden");
+      [document.getElementById("note-modal"), dataModal].forEach(m => {
+        m.addEventListener("click", (e) => {
+          if (e.target === m) m.classList.remove("open");
         });
       });
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           closeNoteModal();
-          settingsModal.classList.add("hidden");
+          dataModal.classList.remove("open");
         }
       });
     }
 
-    function updateFilterPillStyles() {
-      document.querySelectorAll(".filter-pill").forEach(btn => {
-        if (btn.dataset.filter === state.activeFilter) {
-          btn.className = "filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-white transition";
-        } else {
-          btn.className = "filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment-200/80 text-slate-700 hover:bg-parchment-300/70 transition";
-        }
-      });
-    }
-
-    // Bootstrap App
     window.addEventListener("DOMContentLoaded", () => {
-      loadState();
-      const pos = getTodaySchedulePosition();
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        state.focusedWeek = pos.week;
-      }
-      initEventListeners();
+      loadStore();
+      initEvents();
       renderAll();
     });
   </script>
